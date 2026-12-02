@@ -1,0 +1,35 @@
+  0.05 1.28s 18c | Estamos realizando
+  1.33 1.16s 12c | hoje o _sonho_
+  2.49 0.94s 15c | da casa própria
+  3.43 2.72s 15c | de [742] famílias
+  6.15 1.91s 23c | aqui do nosso município
+  8.06 1.14s 15c | _Felizes_ por ter
+  9.20 0.78s 11c | participado
+  9.98 0.82s 11c | diretamente
+ 10.80 0.96s 14c | desse processo
+ 11.76 0.34s  5c | Saber
+ 12.10 1.12s 19c | que muitas famílias
+ 13.22 0.62s 14c | que não tinham
+ 13.84 0.74s  9c | condições
+ 14.58 1.08s 16c | de dar a entrada
+ 15.66 0.66s 11c | e ter a sua
+ 16.32 0.78s 12c | casa própria
+ 17.10 1.10s 14c | com a [parceria]
+ 18.20 1.22s 17c | dos três governos
+ 19.42 1.34s 21c | estão realizando hoje
+ 20.76 0.84s 14c | o grande sonho
+ 21.60 0.88s 14c | de poder abrir
+ 22.48 0.52s  7c | a [porta]
+ 23.00 0.52s  8c | e entrar
+ 23.52 1.10s 17c | na sua residência
+ 24.62 1.26s 15c | Desejar a todos
+ 25.88 1.97s 15c | muitas alegrias
+ 27.85 1.40s 13c | muito sucesso
+ 29.29 0.86s 17c | que seja um Natal
+ 30.15 0.72s 13c | e um ano novo
+ 30.87 1.00s  9c | _abençoado_
+ 31.87 0.82s 10c | e que seja
+ 32.69 1.08s 20c | a primeira [conquista]
+ 33.77 1.18s 16c | de muitas outras
+ 34.95 1.46s 21c | que com certeza virão
+ 36.41 0.84s 16c | Parabéns a todos
