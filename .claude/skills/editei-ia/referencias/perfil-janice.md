@@ -8,7 +8,7 @@ Pedagoga, natural de Ampére (PR). Lema do perfil: "Família e Deus acima de tud
 - Uma cor de destaque só: o degradê lilás/rosa. Nada de azul ou laranja.
 
 ## Tipografia
-- Legendas: Poppins Medium branca com sombra leve; palavra-chave em Instrument Serif Italic dentro de moldura de seleção lilás com alças nos cantos; emoção em itálico rosa. Sem placa de nome.
+- Legendas: tudo em Instrument Serif Italic branco com sombra leve; palavra-chave dentro de moldura de seleção lilás com alças nos cantos; emoção em rosa. Sem placa de nome. Sempre com câmera, cor e sons.
 - Deixe a faixa de baixo do vídeo livre: o logo da Janice entra ali.
 
 ## Linguagem

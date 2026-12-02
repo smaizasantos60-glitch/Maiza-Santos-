@@ -7,8 +7,7 @@
   },
   {
    "de": 15,
-   "ate": 21,
-   "zoom": 1.12
+   "ate": 21
   },
   {
    "de": 23,
@@ -16,21 +15,23 @@
   },
   {
    "de": 49,
-   "ate": 63,
-   "zoom": 1.12
+   "ate": 63
   },
   {
    "de": 64,
-   "ate": 68
+   "ate": 66
   },
   {
-   "de": 69,
-   "ate": 92,
-   "zoom": 1.12
+   "de": 68,
+   "ate": 69
   },
   {
-   "de": 93,
-   "ate": 95
+   "de": 73,
+   "ate": 94
+  },
+  {
+   "de": 95,
+   "ate": 97
   }
  ],
  "correcoes": {
@@ -41,12 +42,12 @@
    9,
    43,
    58,
-   85
+   87
   ],
   "serif": [
    4,
    15,
-   79
+   81
   ]
  },
  "saida": "entrega-casas.mp4",
@@ -77,7 +78,6 @@
   "na sua residência",
   "Desejar a todos",
   "muitas alegrias",
-  "muito sucesso",
   "que seja um Natal",
   "e um ano novo",
   "abençoado",

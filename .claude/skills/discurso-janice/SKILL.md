@@ -1,6 +1,6 @@
 ---
 name: discurso-janice
-description: Edita vídeos de fala e discurso da Janice Ribeiro (primeira-dama de Lucas do Rio Verde, secretária de Assistência Social e Habitação) em eventos - entrega de casas, eventos de mulheres, eventos gerais. Transcreve, corta muletas, erros, recomeços, embargadas e pausas, escolhe os trechos mais fortes, deixa em 9:16 e queima legendas palavra por palavra (sans branca, com a palavra-chave em itálico dentro de uma moldura de seleção lilás). Use sempre que chegar um vídeo de fala ou discurso da Janice para editar.
+description: Edita vídeos de fala e discurso da Janice Ribeiro (primeira-dama de Lucas do Rio Verde, secretária de Assistência Social e Habitação) em eventos - entrega de casas, eventos de mulheres, eventos gerais. Transcreve, corta muletas, erros, recomeços, embargadas e pausas, escolhe os trechos mais fortes, deixa em 9:16 e queima legendas palavra por palavra em itálico branco (palavra-chave em moldura de seleção lilás), com câmera virtual, filtro de cor e efeitos sonoros. Use sempre que chegar um vídeo de fala ou discurso da Janice para editar.
 ---
 
 # Discurso da Janice
@@ -56,7 +56,9 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
 }
 ```
 - `trechos`: índices de palavra (inclusive), na ordem. Para tirar uma palavra do meio (o segundo "recebendo"), quebre em dois trechos. O script acha as bordas pela energia do áudio, põe folga e junta trechos colados.
-- `zoom`: punch-in de 1.12 nas frases mais fortes (uma a cada 3 ou 4 trechos, nunca dois seguidos).
+- `zoom` (opcional): força o zoom-base de um trecho. Sem ele, a câmera alterna 1.00 / 1.10 a cada corte sozinha.
+- `camera` (opcional): `{"empurrao": 0.035, "alterna": 1.10, "soco": 0.07, "tremor": 4, "altura": 0.42, "ligada": true}`.
+- `cor`: `false` desliga o filtro de cor. `sons`: `{"cortes": true, "destaques": true}`.
 - `correcoes`: o que a transcrição errou (nomes, "Deus", "Lucas do Rio Verde", números). A legenda mostra o que ela falou, com a grafia certa.
 - `destaques.io`: **uma** palavra-chave por frase (itálico dentro da moldura de seleção lilás). `serif`: no máximo uma palavra de emoção por frase (itálico rosa). Ao todo, cerca de 1 destaque a cada 2 ou 3 legendas, não mais.
 - `nome` (opcional, só se pedirem): `{"titulo": "Janice Ribeiro", "sub": "..."}` mostra a placa com o nome no começo.
@@ -91,7 +93,9 @@ Python 3 com `faster-whisper` (`pip install faster-whisper`), Node 18+ com `play
 No primeiro uso o Whisper baixa o modelo da Hugging Face.
 
 ## Aprendizados
-- Estilo da legenda (referência aprovada em 02/12, "videoplayback_3"): palavras comuns em **Poppins Medium, branco**, aparecendo uma a uma quando ditas, com sombra bem leve (sem caixa). A palavra-chave (`io`) fica em **Instrument Serif Italic** dentro de uma **moldura de seleção** fina lilás, com fundo roxo translúcido e alças quadradas nos cantos, que se desenha quando ela fala. `serif` = itálico rosa, sem moldura.
+- Legenda: **tudo em Instrument Serif Italic branco** (pedido de 02/12: "a itálica ficou muito bonita"), sombra bem leve, sem caixa; palavras aparecem quando ditas. Palavra-chave (`io`) dentro da **moldura de seleção** lilás com alças nos cantos (da referência); emoção (`serif`) em rosa #E4559F.
+- **Sempre** com câmera, cor e sons (a editora reclamou quando faltaram): zoom lento em cada trecho, zoom alternado a cada corte, soco de zoom + clique em cada palavra-chave, tremor leve de mão; cor quente com sombras lilás, vinheta e grão leve; whoosh nos cortes, pop nas palavras rosas.
+- **Tropeços escondidos:** o Whisper "limpa" a fala (ex.: "muitas, muitas alegrias, né, muito sucesso" saiu como "muitas alegrias, muito sucesso"). Antes de decidir o corte, retranscreva com o prompt de muletas cada trecho com palavra `longa` ou pausa estranha e corrija o `palavras.json` (inserindo as palavras com os tempos certos).
 - **Sem placa de nome** por padrão (`nome` fica fora do cortes.json). Só coloque se a editora pedir.
 - Legenda em `legenda_y` 1450: abaixo do meio do quadro, deixando a faixa de baixo (de ~1600 a 1920) livre para o logo da Janice, que a editora coloca depois.
 - Em fala curta e limpa (menos de 1 min), quase tudo fica: o trabalho é tirar as pausas escondidas dentro das palavras e as muletas soltas, não reescrever o discurso.
