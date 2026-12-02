@@ -176,7 +176,7 @@ for a, b in zip(limpo, limpo[1:]):
             and len(b['palavras']) < MAX_P + 1:
         w = a['palavras'].pop(); b['palavras'].insert(0, w); b['ini'] = w['s']; a['fim'] = w['s']
 
-nome = C.get('nome', {'titulo': 'Janice Ribeiro', 'sub': 'Primeira-dama de Lucas do Rio Verde'})
+nome = C.get('nome')   # sem placa de nome por padrão (pedido da editora)
 saida = {'dur': DUR, 'fps': FPS, 'legenda_y': C.get('legenda_y', 1450), 'nome_y': C.get('nome_y', 1080), 'nome': nome, 'legendas': limpo}
 json.dump(saida, open(os.path.join(PASTA, 'legendas.json'), 'w'), ensure_ascii=False, indent=1)
 open(os.path.join(PASTA, 'legendas.txt'), 'w').write('\n'.join(

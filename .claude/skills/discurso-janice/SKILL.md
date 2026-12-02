@@ -1,6 +1,6 @@
 ---
 name: discurso-janice
-description: Edita vídeos de fala e discurso da Janice Ribeiro (primeira-dama de Lucas do Rio Verde, secretária de Assistência Social e Habitação) em eventos - entrega de casas, eventos de mulheres, eventos gerais. Transcreve, corta muletas, erros, recomeços, embargadas e pausas, escolhe os trechos mais fortes, deixa em 9:16 e queima legendas palavra por palavra no estilo Editei.ia com a paleta lilás e rosa dela, mais o nome dela na abertura. Use sempre que chegar um vídeo de fala ou discurso da Janice para editar.
+description: Edita vídeos de fala e discurso da Janice Ribeiro (primeira-dama de Lucas do Rio Verde, secretária de Assistência Social e Habitação) em eventos - entrega de casas, eventos de mulheres, eventos gerais. Transcreve, corta muletas, erros, recomeços, embargadas e pausas, escolhe os trechos mais fortes, deixa em 9:16 e queima legendas palavra por palavra em itálico serifado branco, com as palavras de destaque em lilás e rosa. Use sempre que chegar um vídeo de fala ou discurso da Janice para editar.
 ---
 
 # Discurso da Janice
@@ -51,7 +51,6 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
   "correcoes": {"30": "Isso", "66": "Jardim"},
   "destaques": {"io": [24, 38], "serif": [43]},
   "legendas": ["Hoje é um dia", "muito especial", "..."],
-  "nome": {"titulo": "Janice Ribeiro", "sub": "Primeira-dama de Lucas do Rio Verde"},
   "enquadramento": {"x": 0.5, "y": 0.35},
   "legenda_y": 1450
 }
@@ -59,8 +58,8 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
 - `trechos`: índices de palavra (inclusive), na ordem. Para tirar uma palavra do meio (o segundo "recebendo"), quebre em dois trechos. O script acha as bordas pela energia do áudio, põe folga e junta trechos colados.
 - `zoom`: punch-in de 1.12 nas frases mais fortes (uma a cada 3 ou 4 trechos, nunca dois seguidos).
 - `correcoes`: o que a transcrição errou (nomes, "Deus", "Lucas do Rio Verde", números). A legenda mostra o que ela falou, com a grafia certa.
-- `destaques.io`: **uma** palavra-chave por frase (caixa lilás com colchetes que fecham quando ela fala). `serif`: no máximo uma palavra de emoção por frase (itálico rosa). Ao todo, cerca de 1 destaque a cada 2 ou 3 legendas, não mais.
-- `nome.sub`: troque conforme o evento (ex.: "Secretária de Assistência Social e Habitação" em ato da secretaria). `"nome": null` tira o nome.
+- `destaques.io`: **uma** palavra-chave por frase (fica lilás quando ela fala). `serif`: no máximo uma palavra de emoção por frase (fica rosa). Ao todo, cerca de 1 destaque a cada 2 ou 3 legendas, não mais.
+- `nome` (opcional, só se pedirem): `{"titulo": "Janice Ribeiro", "sub": "..."}` mostra a placa com o nome no começo.
 - `enquadramento.x`: em vídeo horizontal, onde ela está (0 = esquerda, 0,5 = centro, 1 = direita). Confira com um quadro: `ffmpeg -ss 5 -i bruto.mp4 -frames:v 1 q.jpg`.
 - `legendas` (opcional, mas faça na entrega): rode primeiro sem, leia `legendas.txt`, e reescreva à mão as quebras ruins. Regras: até 3 palavras e cerca de 22 caracteres por linha; não terminar em palavra fraca ("de", "que", "para", "a"); não deixar palavra sozinha com menos de 0,3 s. O texto precisa bater com a fala (o script confere).
 
@@ -74,7 +73,6 @@ Saem: `corte.mp4` (só o corte), `legendas.txt` (para revisar), `final.mp4`.
 ## 4. Conferir antes de entregar
 Extraia quadros (`ffmpeg -ss <s> -i final.mp4 -frames:v 1 q.jpg`) do início, de cada zoom e do fim, e olhe:
 - [ ] Legenda não cobre o rosto (se cobrir, mude `legenda_y`; o padrão 1450 deixa a faixa de baixo livre para o logo da Janice) e não passa das bordas.
-- [ ] O nome entra nos primeiros segundos e não cobre o rosto (`nome_y` padrão 1080; ajuste em `legendas.json` → regere com `node scripts/legendas.cjs`).
 - [ ] Os zooms não cortam a cabeça.
 - [ ] Nenhum corte no meio de palavra (ouça os pontos de corte com `ffmpeg -ss <s-1> -t 2`; se a transcrição estiver ruim no trecho, avise).
 
@@ -93,9 +91,9 @@ Python 3 com `faster-whisper` (`pip install faster-whisper`), Node 18+ com `play
 No primeiro uso o Whisper baixa o modelo da Hugging Face.
 
 ## Aprendizados
-- Tipografia da Janice: **toda** a legenda e o nome em Instrument Serif Italic (itálico fino, feminino, elegante). Destaque `serif` = mesma fonte em degradê rosa; `io` = caixa lilás. Nada de fonte bold sem serifa na legenda (pedido de 02/12).
+- Tipografia da Janice: **toda** a legenda em Instrument Serif Italic (itálico fino, feminino, elegante), texto **branco**, **sem caixa atrás** e só com uma sombra bem leve (quase invisível) para separar de fundo claro. Destaques são **só cor**: `serif` = rosa #F48CC4, `io` = lilás #C9A2FF (sem caixa, sem colchetes). Pedido de 02/12.
+- **Sem placa de nome** por padrão (`nome` fica fora do cortes.json). Só coloque se a editora pedir.
 - Legenda em `legenda_y` 1450: abaixo do meio do quadro, deixando a faixa de baixo (de ~1600 a 1920) livre para o logo da Janice, que a editora coloca depois.
-- Legenda sempre com o fundo lilás escuro translúcido (`.linha`): sem ele, sobre parede clara e roupa branca a legenda some e o itálico rosa fica invisível (teste de 02/12, entrega de casas).
 - Em fala curta e limpa (menos de 1 min), quase tudo fica: o trabalho é tirar as pausas escondidas dentro das palavras e as muletas soltas, não reescrever o discurso.
 - A cada corte, alterne o zoom (1.0 / 1.12) para disfarçar o pulo de imagem.
 - Bruto em 4K do iPhone (HEVC, .MOV): baixe do Drive pelo link direto (`drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`), porque o conector só baixa até 10 MB.
