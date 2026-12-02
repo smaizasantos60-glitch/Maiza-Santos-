@@ -1,0 +1,99 @@
+{
+ "cartao": {
+  "x": 90,
+  "y": 800,
+  "w": 900,
+  "h": 600,
+  "raio": 40
+ },
+ "itens": [
+  {
+   "arquivo": "broll/IMG_9237.MOV",
+   "ini": 3.4,
+   "fim": 5.6,
+   "src": 1.0,
+   "cy": 0.55,
+   "frase": "esta casa é minha"
+  },
+  {
+   "arquivo": "broll/IMG_9239.MOV",
+   "ini": 8.6,
+   "fim": 11.6,
+   "src": 0.3,
+   "cy": 0.3,
+   "frase": "742 novos endereços"
+  },
+  {
+   "arquivo": "broll/IMG_9229.MOV",
+   "ini": 12.5,
+   "fim": 15.8,
+   "src": 0.0,
+   "cy": 0.55,
+   "frase": "as famílias vão desenhar seu futuro"
+  },
+  {
+   "arquivo": "broll/IMG_9255.MOV",
+   "ini": 19.1,
+   "fim": 21.8,
+   "src": 1.0,
+   "cy": 0.5,
+   "frase": "Nada se faz sozinho"
+  },
+  {
+   "arquivo": "broll/IMG_9235.MOV",
+   "ini": 22.7,
+   "fim": 26.2,
+   "src": 1.0,
+   "cy": 0.5,
+   "frase": "parceria dos governos federal, estadual e municipal"
+  },
+  {
+   "arquivo": "broll/IMG_9234.MOV",
+   "ini": 27.4,
+   "fim": 31.0,
+   "src": 2.9,
+   "cy": 0.55,
+   "frase": "Que essas chaves abram"
+  },
+  {
+   "arquivo": "broll/IMG_9274.MOV",
+   "ini": 37.2,
+   "fim": 40.1,
+   "src": 3.5,
+   "cy": 0.72,
+   "frase": "acima de tudo, felicidade"
+  },
+  {
+   "arquivo": "broll/IMG_9259.MOV",
+   "ini": 40.3,
+   "fim": 43.8,
+   "src": 1.0,
+   "cy": 0.45,
+   "frase": "Um bairro novo, ele ganha a vida"
+  },
+  {
+   "arquivo": "broll/IMG_9247.MOV",
+   "ini": 43.9,
+   "fim": 46.0,
+   "src": 0.5,
+   "cy": 0.6,
+   "frase": "quando as pessoas chegam"
+  },
+  {
+   "arquivo": "broll/IMG_9248.MOV",
+   "ini": 46.0,
+   "fim": 48.4,
+   "src": 0.0,
+   "cy": 0.6,
+   "frase": "quando as crianças passam a brincar"
+  },
+  {
+   "arquivo": "broll/IMG_9256.MOV",
+   "ini": 53.8,
+   "fim": 56.6,
+   "src": 1.0,
+   "cy": 0.45,
+   "frase": "Parabéns a todos os envolvidos"
+  }
+ ]
+}

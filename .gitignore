@@ -5,3 +5,4 @@ node_modules/
 *.MOV
 *.wav
 discursos/**/*.jpg
+.camadas/
