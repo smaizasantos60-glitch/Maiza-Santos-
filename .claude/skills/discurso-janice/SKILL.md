@@ -53,7 +53,7 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
   "legendas": ["Hoje é um dia", "muito especial", "..."],
   "nome": {"titulo": "Janice Ribeiro", "sub": "Primeira-dama de Lucas do Rio Verde"},
   "enquadramento": {"x": 0.5, "y": 0.35},
-  "legenda_y": 1330
+  "legenda_y": 1450
 }
 ```
 - `trechos`: índices de palavra (inclusive), na ordem. Para tirar uma palavra do meio (o segundo "recebendo"), quebre em dois trechos. O script acha as bordas pela energia do áudio, põe folga e junta trechos colados.
@@ -73,7 +73,7 @@ Saem: `corte.mp4` (só o corte), `legendas.txt` (para revisar), `final.mp4`.
 
 ## 4. Conferir antes de entregar
 Extraia quadros (`ffmpeg -ss <s> -i final.mp4 -frames:v 1 q.jpg`) do início, de cada zoom e do fim, e olhe:
-- [ ] Legenda não cobre o rosto (se cobrir, mude `legenda_y`; o padrão 1330 fica abaixo do queixo num enquadramento normal) e não passa das bordas.
+- [ ] Legenda não cobre o rosto (se cobrir, mude `legenda_y`; o padrão 1450 deixa a faixa de baixo livre para o logo da Janice) e não passa das bordas.
 - [ ] O nome entra nos primeiros segundos e não cobre o rosto (`nome_y` padrão 1080; ajuste em `legendas.json` → regere com `node scripts/legendas.cjs`).
 - [ ] Os zooms não cortam a cabeça.
 - [ ] Nenhum corte no meio de palavra (ouça os pontos de corte com `ffmpeg -ss <s-1> -t 2`; se a transcrição estiver ruim no trecho, avise).
@@ -93,6 +93,8 @@ Python 3 com `faster-whisper` (`pip install faster-whisper`), Node 18+ com `play
 No primeiro uso o Whisper baixa o modelo da Hugging Face.
 
 ## Aprendizados
+- Tipografia da Janice: **toda** a legenda e o nome em Instrument Serif Italic (itálico fino, feminino, elegante). Destaque `serif` = mesma fonte em degradê rosa; `io` = caixa lilás. Nada de fonte bold sem serifa na legenda (pedido de 02/12).
+- Legenda em `legenda_y` 1450: abaixo do meio do quadro, deixando a faixa de baixo (de ~1600 a 1920) livre para o logo da Janice, que a editora coloca depois.
 - Legenda sempre com o fundo lilás escuro translúcido (`.linha`): sem ele, sobre parede clara e roupa branca a legenda some e o itálico rosa fica invisível (teste de 02/12, entrega de casas).
 - Em fala curta e limpa (menos de 1 min), quase tudo fica: o trabalho é tirar as pausas escondidas dentro das palavras e as muletas soltas, não reescrever o discurso.
 - A cada corte, alterne o zoom (1.0 / 1.12) para disfarçar o pulo de imagem.

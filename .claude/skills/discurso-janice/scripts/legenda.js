@@ -14,7 +14,7 @@
 
   // ---- legendas ----
   const legs = D.legendas.map(l => {
-    const box = el('leg'); box.style.top = (D.legenda_y || 1330) + 'px'; box.style.display = 'none';
+    const box = el('leg'); box.style.top = (D.legenda_y || 1450) + 'px'; box.style.display = 'none';
     const linha = document.createElement('span'); linha.className = 'linha'; box.appendChild(linha);
     const ps = l.palavras.map(w => {
       const s = document.createElement('span');

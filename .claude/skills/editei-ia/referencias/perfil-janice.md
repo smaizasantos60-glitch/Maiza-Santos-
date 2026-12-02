@@ -7,6 +7,10 @@ Pedagoga, natural de Ampére (PR). Lema do perfil: "Família e Deus acima de tud
 - Tema do template: `tema: "lilas"` (degradê rosa #F48CC4 → lilás #C08BF2 → roxo #8A3FD8).
 - Uma cor de destaque só: o degradê lilás/rosa. Nada de azul ou laranja.
 
+## Tipografia
+- Legendas e nomes em Instrument Serif Italic: minimalista, feminina, elegante. Evite fonte pesada.
+- Deixe a faixa de baixo do vídeo livre: o logo da Janice entra ali.
+
 ## Linguagem
 - Acolhedora, próxima, de família. Fala "nós", "nossas famílias", "nossa cidade".
 - Foco em gente: mães, crianças, mulheres, famílias. Mostra resultado concreto (ex.: 30 casas entregues).
