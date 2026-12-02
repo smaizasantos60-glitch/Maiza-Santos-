@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Legenda Janice</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#F48CC4; --lilas:#C08BF2; --roxo:#8A3FD8; --claro:#E7CCFF;
+  --grad:linear-gradient(135deg,var(--rosa) 0%,var(--lilas) 48%,var(--roxo) 100%);
+  --sans:"Poppins",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:var(--sans);color:#fff;transform-origin:0 0}
+
+/* legenda: uma linha curta, palavra por palavra */
+.leg{position:absolute;left:90px;right:90px;text-align:center;font-weight:700;font-size:74px;line-height:1.2;letter-spacing:-1px;white-space:nowrap}
+.p{display:inline-block;margin:0 .13em;position:relative;
+  text-shadow:0 3px 0 rgba(40,10,60,.55),0 6px 26px rgba(20,0,40,.75),0 0 2px rgba(0,0,0,.9)}
+.p.serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.25em;letter-spacing:0;text-shadow:none;
+  background:linear-gradient(135deg,#FFD3EC,var(--rosa) 45%,var(--lilas));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(20,0,40,.8))}
+.p.io{padding:0 .18em;text-shadow:0 2px 10px rgba(40,0,70,.5)}
+.io .fundo{position:absolute;inset:.04em -.02em;border-radius:.16em;background:var(--grad);opacity:.92;transform-origin:50% 50%;box-shadow:0 10px 40px rgba(138,63,216,.55)}
+.io .col{position:absolute;top:-.1em;bottom:-.1em;width:.24em;border:.075em solid var(--claro)}
+.io .col.e{left:-.14em;border-right:none;border-radius:.1em 0 0 .1em}.io .col.d{right:-.14em;border-left:none;border-radius:0 .1em .1em 0}
+.io .txt{position:relative}
+
+/* nome (lower third) */
+.nome{position:absolute;left:90px;display:flex;align-items:stretch;gap:26px}
+.nome .barra{width:12px;border-radius:6px;background:var(--grad);transform-origin:50% 100%}
+.nome .caixa{padding:22px 38px 24px 30px;border-radius:30px;background:rgba(30,14,46,.58);backdrop-filter:blur(18px);
+  border:2px solid rgba(231,204,255,.35);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.nome b{display:block;font-size:54px;font-weight:700;letter-spacing:-1px}
+.nome span{display:block;margin-top:6px;font-size:25px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--claro)}
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script src="legenda.js"></script>
+</body>
+</html>
