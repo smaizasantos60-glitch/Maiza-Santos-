@@ -1,0 +1,4 @@
+node_modules/
+.render/
+*.mp4
+*.mov
