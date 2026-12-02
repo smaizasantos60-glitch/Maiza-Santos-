@@ -1,0 +1,94 @@
+{
+ "fonte": "discursos/2026-12-02-entrega-casas/bruto.MOV",
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 14
+  },
+  {
+   "de": 15,
+   "ate": 21,
+   "zoom": 1.12
+  },
+  {
+   "de": 23,
+   "ate": 47
+  },
+  {
+   "de": 49,
+   "ate": 63,
+   "zoom": 1.12
+  },
+  {
+   "de": 64,
+   "ate": 68
+  },
+  {
+   "de": 69,
+   "ate": 92,
+   "zoom": 1.12
+  },
+  {
+   "de": 93,
+   "ate": 95
+  }
+ ],
+ "correcoes": {
+  "23": "Saber"
+ },
+ "destaques": {
+  "io": [
+   9,
+   43,
+   58,
+   85
+  ],
+  "serif": [
+   4,
+   15,
+   79
+  ]
+ },
+ "nome": {
+  "titulo": "Janice Ribeiro",
+  "sub": "Secretária de Assistência Social e Habitação"
+ },
+ "saida": "entrega-casas.mp4",
+ "legendas": [
+  "Estamos realizando",
+  "hoje o sonho",
+  "da casa própria",
+  "de 742 famílias",
+  "aqui do nosso município",
+  "Felizes por ter",
+  "participado",
+  "diretamente",
+  "desse processo",
+  "Saber que",
+  "muitas famílias",
+  "que não tinham",
+  "condições",
+  "de dar a entrada",
+  "e ter a sua",
+  "casa própria",
+  "com a parceria",
+  "dos três governos",
+  "estão realizando hoje",
+  "o grande sonho",
+  "de poder abrir",
+  "a porta",
+  "e entrar",
+  "na sua residência",
+  "Desejar a todos",
+  "muitas alegrias",
+  "muito sucesso",
+  "que seja um Natal",
+  "e um ano novo",
+  "abençoado",
+  "e que seja",
+  "a primeira conquista",
+  "de muitas outras",
+  "que com certeza virão",
+  "Parabéns a todos"
+ ]
+}

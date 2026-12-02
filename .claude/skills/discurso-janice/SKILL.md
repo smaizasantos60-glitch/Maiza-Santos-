@@ -93,4 +93,7 @@ Python 3 com `faster-whisper` (`pip install faster-whisper`), Node 18+ com `play
 No primeiro uso o Whisper baixa o modelo da Hugging Face.
 
 ## Aprendizados
-- (vazio: anote aqui o que a editora pedir que valha para todo vídeo)
+- Legenda sempre com o fundo lilás escuro translúcido (`.linha`): sem ele, sobre parede clara e roupa branca a legenda some e o itálico rosa fica invisível (teste de 02/12, entrega de casas).
+- Em fala curta e limpa (menos de 1 min), quase tudo fica: o trabalho é tirar as pausas escondidas dentro das palavras e as muletas soltas, não reescrever o discurso.
+- A cada corte, alterne o zoom (1.0 / 1.12) para disfarçar o pulo de imagem.
+- Bruto em 4K do iPhone (HEVC, .MOV): baixe do Drive pelo link direto (`drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`), porque o conector só baixa até 10 MB.

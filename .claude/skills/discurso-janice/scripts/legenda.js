@@ -15,12 +15,13 @@
   // ---- legendas ----
   const legs = D.legendas.map(l => {
     const box = el('leg'); box.style.top = (D.legenda_y || 1330) + 'px'; box.style.display = 'none';
+    const linha = document.createElement('span'); linha.className = 'linha'; box.appendChild(linha);
     const ps = l.palavras.map(w => {
       const s = document.createElement('span');
       s.className = 'p' + (w.io ? ' io' : '') + (w.serif ? ' serif' : '');
       if (w.io) s.innerHTML = `<i class="fundo"></i><i class="col e"></i><i class="col d"></i><span class="txt">${w.t}</span>`;
       else s.textContent = w.t;
-      box.appendChild(s); return { w, s };
+      linha.appendChild(s); return { w, s };
     });
     palco.appendChild(box); return { l, box, ps };
   });

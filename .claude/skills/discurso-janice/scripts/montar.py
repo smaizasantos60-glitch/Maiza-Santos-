@@ -33,6 +33,16 @@ def bordas(i0, i1):
     ini, fim = P[i0]['s'], P[i1]['e']
     lim_ini = P[i0 - 1]['e'] + 0.03 if i0 > 0 else 0
     lim_fim = P[i1 + 1]['s'] - 0.03 if i1 + 1 < len(P) else len(rms) / 100
+    # a palavra de borda às vezes carrega uma pausa (o Whisper estica o tempo dela): aperta para dentro
+    t = ini
+    while t < min(P[i0]['e'] - 0.12, ini + 0.6) and not fala(t):
+        t += 0.01
+    ini = t
+    t = fim
+    while t > max(P[i1]['s'] + 0.12, fim - 0.8) and not fala(t - 0.01):
+        t -= 0.01
+    fim = t
+    # e estende para fora enquanto ainda há voz (sílaba que a transcrição cortou)
     t = ini
     while t - 0.01 > max(lim_ini, ini - 0.25) and fala(t - 0.01):
         t -= 0.01
@@ -40,7 +50,7 @@ def bordas(i0, i1):
     t = fim
     while t + 0.01 < min(lim_fim, fim + 0.35) and fala(t + 0.01):
         t += 0.01
-    fim = min(lim_fim, t + 0.12)                  # folga de saída (não comer sílaba)
+    fim = min(lim_fim, t + 0.15)                  # folga de saída (não comer sílaba)
     return round(ini, 3), round(fim, 3)
 
 # ---------- trechos ----------
@@ -63,22 +73,24 @@ pr = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_stre
                                          'stream=width,height:stream_side_data=rotation', '-of', 'json', FONTE]))
 fx = C.get('enquadramento', {}).get('x', 0.5)
 fy = C.get('enquadramento', {}).get('y', 0.35)
-filtros, cat = [], ''
+filtros, cat, entradas = [], '', []
 for k, tr in enumerate(trechos):
+    # cada trecho é uma entrada própria (-ss/-t): o ffmpeg não precisa guardar quadros do bruto inteiro
+    entradas += ['-ss', str(tr['ini']), '-t', str(round(tr['fim'] - tr['ini'], 3)), '-i', FONTE]
     z = tr['zoom']
     sw, sh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
     filtros.append(
-        f"[0:v]trim={tr['ini']}:{tr['fim']},setpts=PTS-STARTPTS,fps={FPS},"
+        f"[{k}:v]setpts=PTS-STARTPTS,fps={FPS},"
         f"scale={sw}:{sh}:force_original_aspect_ratio=increase,"
         f"crop={W}:{H}:(iw-{W})*{fx}:(ih-{H})*{fy},setsar=1[v{k}]")
     d = tr['fim'] - tr['ini']
-    filtros.append(f"[0:a]atrim={tr['ini']}:{tr['fim']},asetpts=PTS-STARTPTS,"
+    filtros.append(f"[{k}:a]asetpts=PTS-STARTPTS,"
                    f"afade=t=in:d=0.015,afade=t=out:st={max(d - 0.02, 0)}:d=0.02[a{k}]")
     cat += f'[v{k}][a{k}]'
 filtros.append(f'{cat}concat=n={len(trechos)}:v=1:a=1[vc][ac]')
 filtros.append('[ac]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]')
 corte = os.path.join(PASTA, 'corte.mp4')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', FONTE, '-filter_complex', ';'.join(filtros),
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '4', *entradas, '-filter_complex', ';'.join(filtros),
                 '-map', '[vc]', '-map', '[ao]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26' if RAPIDO else '17',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', corte], check=True)
 
@@ -165,7 +177,7 @@ for a, b in zip(limpo, limpo[1:]):
         w = a['palavras'].pop(); b['palavras'].insert(0, w); b['ini'] = w['s']; a['fim'] = w['s']
 
 nome = C.get('nome', {'titulo': 'Janice Ribeiro', 'sub': 'Primeira-dama de Lucas do Rio Verde'})
-saida = {'dur': DUR, 'fps': FPS, 'legenda_y': C.get('legenda_y', 1330), 'nome': nome, 'legendas': limpo}
+saida = {'dur': DUR, 'fps': FPS, 'legenda_y': C.get('legenda_y', 1330), 'nome_y': C.get('nome_y', 1080), 'nome': nome, 'legendas': limpo}
 json.dump(saida, open(os.path.join(PASTA, 'legendas.json'), 'w'), ensure_ascii=False, indent=1)
 open(os.path.join(PASTA, 'legendas.txt'), 'w').write('\n'.join(
     f"{l['ini']:6.2f} {l['fim'] - l['ini']:4.2f}s {len(' '.join(w['t'] for w in l['palavras'])):2d}c | "
