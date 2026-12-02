@@ -1,0 +1,13 @@
+{
+  "fonte": "discursos/2026-12-02-entrega-742-casas/bruto.mp4",
+  "trechos": [
+    {"de": 113, "ate": 123},
+    {"de": 47, "ate": 66},
+    {"de": 23, "ate": 36},
+    {"de": 278, "ate": 331},
+    {"de": 380, "ate": 399}
+  ],
+  "correcoes": {"36": "municipal", "307": "ele ganha"},
+  "destaques": {"io": [121, 50, 26, 293, 316, 397], "serif": [123, 60, 303]},
+  "saida": "entrega-742-casas.mp4"
+}

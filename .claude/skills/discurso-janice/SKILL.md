@@ -69,6 +69,7 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
 ```bash
 python3 -I scripts/montar.py discursos/<pasta> --rapido   # prévia 540x960, para conferir corte e legendas
 python3 -I scripts/montar.py discursos/<pasta>            # final 1080x1920, -14 LUFS -> final.mp4
+python3 -I scripts/montar.py discursos/<pasta> --so-corte # só o corte limpo (sem câmera, cor, sons, legenda)
 ```
 Saem: `corte.mp4` (só o corte), `legendas.txt` (para revisar), `final.mp4`.
 

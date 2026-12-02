@@ -1,0 +1,49 @@
+  0.17 0.56s  8c | A partir
+  0.73 0.76s  7c | de hoje
+  1.49 2.04s 19c | todos poderão dizer
+  3.53 0.78s  9c | esta [casa]
+  4.31 1.31s  7c | é _minha_
+  5.62 2.44s 20c | Hoje serão entregues
+  8.64 3.04s 19c | [742] novos endereços
+ 11.68 0.88s 10c | lugar onde
+ 12.56 0.96s 15c | as famílias vão
+ 13.52 2.22s 19c | desenhar seu _futuro_
+ 15.92 1.16s 19c | construir histórias
+ 17.08 1.08s 17c | que ultrapassarão
+ 18.16 1.01s 11c | as gerações
+ 19.17 1.14s 11c | Nada se faz
+ 20.31 1.54s  7c | [sozinho]
+ 21.85 0.94s 15c | E através dessa
+ 22.79 1.92s 21c | parceria dos governos
+ 24.71 1.22s  7c | federal
+ 26.19 1.23s 20c | estadual e municipal
+ 27.42 1.54s 16c | Que essas chaves
+ 28.96 1.40s 17c | abram não somente
+ 30.36 0.54s  7c | a porta
+ 30.90 1.30s  9c | da frente
+ 32.22 0.80s 11c | mas a porta
+ 33.02 0.80s 13c | para uma [vida]
+ 33.82 1.10s  4c | nova
+ 34.92 1.46s 12c | cheia de paz
+ 36.38 0.88s 12c | prosperidade
+ 37.26 2.08s 15c | e acima de tudo
+ 39.34 0.80s 10c | _felicidade_
+ 40.14 1.96s 14c | Um bairro novo
+ 42.10 1.82s 16c | ele ganha a vida
+ 43.92 0.86s 17c | quando as pessoas
+ 44.78 1.18s  6c | chegam
+ 45.96 1.16s 18c | quando as [crianças]
+ 47.12 1.24s 16c | passam a brincar
+ 48.36 1.30s 13c | perto de casa
+ 49.66 0.76s  8c | e quando
+ 50.42 0.84s 12c | a comunidade
+ 51.26 0.98s  8c | se ajuda
+ 52.24 1.57s 14c | e cresce junto
+ 53.81 1.66s 16c | Parabéns a todos
+ 55.47 1.24s 13c | os envolvidos
+ 56.71 1.24s 10c | e que este
+ 57.95 1.16s 11c | Natal e Ano
+ 59.11 1.00s  9c | Novo seja
+ 60.11 1.20s 12c | de muita paz
+ 61.31 1.16s 10c | e [gratidão]
+ 62.47 0.64s 14c | Muito obrigada

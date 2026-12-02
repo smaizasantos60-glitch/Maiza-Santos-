@@ -1,0 +1,1204 @@
+{
+ "dur": 63.11,
+ "fps": 30,
+ "sfx": [
+  {
+   "t": 5.39,
+   "tipo": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 18.76,
+   "tipo": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 27.18,
+   "tipo": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 53.55,
+   "tipo": "whoosh",
+   "db": -14
+  },
+  {
+   "t": 3.77,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 8.64,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 20.31,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 33.48,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 46.38,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 61.69,
+   "tipo": "clique",
+   "db": -5
+  },
+  {
+   "t": 4.93,
+   "tipo": "pop",
+   "db": -11
+  },
+  {
+   "t": 14.52,
+   "tipo": "pop",
+   "db": -11
+  },
+  {
+   "t": 39.34,
+   "tipo": "pop",
+   "db": -11
+  }
+ ],
+ "sfx_pasta": "/home/user/Maiza-Santos-/.claude/skills/discurso-janice/scripts/../../editei-ia/template/sfx",
+ "legenda_y": 1450,
+ "nome_y": 1080,
+ "nome": null,
+ "legendas": [
+  {
+   "ini": 0.17,
+   "fim": 0.73,
+   "palavras": [
+    {
+     "t": "A",
+     "s": 0.17,
+     "e": 0.29,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "partir",
+     "s": 0.29,
+     "e": 0.73,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 0.73,
+   "fim": 1.49,
+   "palavras": [
+    {
+     "t": "de",
+     "s": 0.73,
+     "e": 1.07,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "hoje",
+     "s": 1.07,
+     "e": 1.43,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 1.49,
+   "fim": 3.53,
+   "palavras": [
+    {
+     "t": "todos",
+     "s": 1.49,
+     "e": 1.93,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "poderão",
+     "s": 1.93,
+     "e": 2.45,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "dizer",
+     "s": 2.45,
+     "e": 3.07,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 3.53,
+   "fim": 4.31,
+   "palavras": [
+    {
+     "t": "esta",
+     "s": 3.53,
+     "e": 3.77,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "casa",
+     "s": 3.77,
+     "e": 4.31,
+     "io": true,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 4.31,
+   "fim": 5.62,
+   "palavras": [
+    {
+     "t": "é",
+     "s": 4.31,
+     "e": 4.93,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "minha",
+     "s": 4.93,
+     "e": 5.51,
+     "io": false,
+     "serif": true
+    }
+   ]
+  },
+  {
+   "ini": 5.62,
+   "fim": 8.06,
+   "palavras": [
+    {
+     "t": "Hoje",
+     "s": 5.62,
+     "e": 5.92,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "serão",
+     "s": 5.92,
+     "e": 6.44,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "entregues",
+     "s": 6.44,
+     "e": 7.56,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 8.64,
+   "fim": 11.68,
+   "palavras": [
+    {
+     "t": "742",
+     "s": 8.64,
+     "e": 9.4,
+     "io": true,
+     "serif": false
+    },
+    {
+     "t": "novos",
+     "s": 9.4,
+     "e": 10.16,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "endereços",
+     "s": 10.16,
+     "e": 11.26,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 11.68,
+   "fim": 12.56,
+   "palavras": [
+    {
+     "t": "lugar",
+     "s": 11.68,
+     "e": 12.1,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "onde",
+     "s": 12.1,
+     "e": 12.56,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 12.56,
+   "fim": 13.52,
+   "palavras": [
+    {
+     "t": "as",
+     "s": 12.56,
+     "e": 12.88,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "famílias",
+     "s": 12.88,
+     "e": 13.26,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "vão",
+     "s": 13.26,
+     "e": 13.52,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 13.52,
+   "fim": 15.74,
+   "palavras": [
+    {
+     "t": "desenhar",
+     "s": 13.52,
+     "e": 14.28,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "seu",
+     "s": 14.28,
+     "e": 14.52,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "futuro",
+     "s": 14.52,
+     "e": 15.24,
+     "io": false,
+     "serif": true
+    }
+   ]
+  },
+  {
+   "ini": 15.92,
+   "fim": 17.08,
+   "palavras": [
+    {
+     "t": "construir",
+     "s": 15.92,
+     "e": 16.22,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "histórias",
+     "s": 16.22,
+     "e": 17.08,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 17.08,
+   "fim": 18.16,
+   "palavras": [
+    {
+     "t": "que",
+     "s": 17.08,
+     "e": 17.3,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "ultrapassarão",
+     "s": 17.3,
+     "e": 18.16,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 18.16,
+   "fim": 19.17,
+   "palavras": [
+    {
+     "t": "as",
+     "s": 18.16,
+     "e": 18.2,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "gerações",
+     "s": 18.2,
+     "e": 19.08,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 19.17,
+   "fim": 20.31,
+   "palavras": [
+    {
+     "t": "Nada",
+     "s": 19.17,
+     "e": 19.65,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "se",
+     "s": 19.65,
+     "e": 20.09,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "faz",
+     "s": 20.09,
+     "e": 20.31,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 20.31,
+   "fim": 21.85,
+   "palavras": [
+    {
+     "t": "sozinho",
+     "s": 20.31,
+     "e": 21.47,
+     "io": true,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 21.85,
+   "fim": 22.79,
+   "palavras": [
+    {
+     "t": "E",
+     "s": 21.85,
+     "e": 21.99,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "através",
+     "s": 21.99,
+     "e": 22.39,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "dessa",
+     "s": 22.39,
+     "e": 22.79,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 22.79,
+   "fim": 24.71,
+   "palavras": [
+    {
+     "t": "parceria",
+     "s": 22.79,
+     "e": 23.91,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "dos",
+     "s": 23.91,
+     "e": 24.15,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "governos",
+     "s": 24.15,
+     "e": 24.71,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 24.71,
+   "fim": 25.93,
+   "palavras": [
+    {
+     "t": "federal",
+     "s": 24.71,
+     "e": 25.43,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 26.19,
+   "fim": 27.42,
+   "palavras": [
+    {
+     "t": "estadual",
+     "s": 26.19,
+     "e": 26.61,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "e",
+     "s": 26.61,
+     "e": 26.75,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "municipal",
+     "s": 26.75,
+     "e": 27.39,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 27.42,
+   "fim": 28.96,
+   "palavras": [
+    {
+     "t": "Que",
+     "s": 27.42,
+     "e": 27.76,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "essas",
+     "s": 27.76,
+     "e": 28.1,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "chaves",
+     "s": 28.1,
+     "e": 28.96,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 28.96,
+   "fim": 30.36,
+   "palavras": [
+    {
+     "t": "abram",
+     "s": 28.96,
+     "e": 29.48,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "não",
+     "s": 29.48,
+     "e": 29.88,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "somente",
+     "s": 29.88,
+     "e": 30.36,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 30.36,
+   "fim": 30.9,
+   "palavras": [
+    {
+     "t": "a",
+     "s": 30.36,
+     "e": 30.62,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "porta",
+     "s": 30.62,
+     "e": 30.9,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 30.9,
+   "fim": 32.2,
+   "palavras": [
+    {
+     "t": "da",
+     "s": 30.9,
+     "e": 31.26,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "frente",
+     "s": 31.26,
+     "e": 31.7,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 32.22,
+   "fim": 33.02,
+   "palavras": [
+    {
+     "t": "mas",
+     "s": 32.22,
+     "e": 32.4,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "a",
+     "s": 32.4,
+     "e": 32.66,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "porta",
+     "s": 32.66,
+     "e": 33.02,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 33.02,
+   "fim": 33.82,
+   "palavras": [
+    {
+     "t": "para",
+     "s": 33.02,
+     "e": 33.3,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "uma",
+     "s": 33.3,
+     "e": 33.48,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "vida",
+     "s": 33.48,
+     "e": 33.82,
+     "io": true,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 33.82,
+   "fim": 34.92,
+   "palavras": [
+    {
+     "t": "nova",
+     "s": 33.82,
+     "e": 34.42,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 34.92,
+   "fim": 36.38,
+   "palavras": [
+    {
+     "t": "cheia",
+     "s": 34.92,
+     "e": 35.08,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "de",
+     "s": 35.08,
+     "e": 35.48,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "paz",
+     "s": 35.48,
+     "e": 35.9,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 36.38,
+   "fim": 37.26,
+   "palavras": [
+    {
+     "t": "prosperidade",
+     "s": 36.38,
+     "e": 37.26,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 37.26,
+   "fim": 39.34,
+   "palavras": [
+    {
+     "t": "e",
+     "s": 37.26,
+     "e": 37.76,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "acima",
+     "s": 37.82,
+     "e": 38.18,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "de",
+     "s": 38.18,
+     "e": 38.5,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "tudo",
+     "s": 38.5,
+     "e": 38.9,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 39.34,
+   "fim": 40.14,
+   "palavras": [
+    {
+     "t": "felicidade",
+     "s": 39.34,
+     "e": 40.14,
+     "io": false,
+     "serif": true
+    }
+   ]
+  },
+  {
+   "ini": 40.14,
+   "fim": 42.1,
+   "palavras": [
+    {
+     "t": "Um",
+     "s": 40.14,
+     "e": 40.84,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "bairro",
+     "s": 40.84,
+     "e": 41.42,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "novo",
+     "s": 41.42,
+     "e": 42.1,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 42.1,
+   "fim": 43.92,
+   "palavras": [
+    {
+     "t": "ele ganha",
+     "s": 42.1,
+     "e": 42.92,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "a",
+     "s": 42.92,
+     "e": 43.26,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "vida",
+     "s": 43.26,
+     "e": 43.92,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 43.92,
+   "fim": 44.78,
+   "palavras": [
+    {
+     "t": "quando",
+     "s": 43.92,
+     "e": 44.2,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "as",
+     "s": 44.2,
+     "e": 44.34,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "pessoas",
+     "s": 44.34,
+     "e": 44.78,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 44.78,
+   "fim": 45.96,
+   "palavras": [
+    {
+     "t": "chegam",
+     "s": 44.78,
+     "e": 45.78,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 45.96,
+   "fim": 47.12,
+   "palavras": [
+    {
+     "t": "quando",
+     "s": 45.96,
+     "e": 46.22,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "as",
+     "s": 46.22,
+     "e": 46.38,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "crianças",
+     "s": 46.38,
+     "e": 47.12,
+     "io": true,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 47.12,
+   "fim": 48.36,
+   "palavras": [
+    {
+     "t": "passam",
+     "s": 47.12,
+     "e": 47.7,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "a",
+     "s": 47.7,
+     "e": 47.88,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "brincar",
+     "s": 47.88,
+     "e": 48.36,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 48.36,
+   "fim": 49.66,
+   "palavras": [
+    {
+     "t": "perto",
+     "s": 48.36,
+     "e": 48.82,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "de",
+     "s": 48.82,
+     "e": 49.14,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "casa",
+     "s": 49.14,
+     "e": 49.66,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 49.66,
+   "fim": 50.42,
+   "palavras": [
+    {
+     "t": "e",
+     "s": 49.66,
+     "e": 50.16,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "quando",
+     "s": 50.16,
+     "e": 50.42,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 50.42,
+   "fim": 51.26,
+   "palavras": [
+    {
+     "t": "a",
+     "s": 50.42,
+     "e": 50.6,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "comunidade",
+     "s": 50.6,
+     "e": 51.26,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 51.26,
+   "fim": 52.24,
+   "palavras": [
+    {
+     "t": "se",
+     "s": 51.26,
+     "e": 51.62,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "ajuda",
+     "s": 51.62,
+     "e": 52.24,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 52.24,
+   "fim": 53.81,
+   "palavras": [
+    {
+     "t": "e",
+     "s": 52.24,
+     "e": 52.64,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "cresce",
+     "s": 52.64,
+     "e": 53.1,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "junto",
+     "s": 53.1,
+     "e": 53.7,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 53.81,
+   "fim": 55.47,
+   "palavras": [
+    {
+     "t": "Parabéns",
+     "s": 53.81,
+     "e": 54.57,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "a",
+     "s": 54.57,
+     "e": 54.97,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "todos",
+     "s": 54.97,
+     "e": 55.47,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 55.47,
+   "fim": 56.71,
+   "palavras": [
+    {
+     "t": "os",
+     "s": 55.47,
+     "e": 55.81,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "envolvidos",
+     "s": 55.81,
+     "e": 56.71,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 56.71,
+   "fim": 57.95,
+   "palavras": [
+    {
+     "t": "e",
+     "s": 56.71,
+     "e": 57.15,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "que",
+     "s": 57.15,
+     "e": 57.65,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "este",
+     "s": 57.65,
+     "e": 57.95,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 57.95,
+   "fim": 59.11,
+   "palavras": [
+    {
+     "t": "Natal",
+     "s": 57.95,
+     "e": 58.61,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "e",
+     "s": 58.61,
+     "e": 58.71,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "Ano",
+     "s": 58.71,
+     "e": 59.11,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 59.11,
+   "fim": 60.11,
+   "palavras": [
+    {
+     "t": "Novo",
+     "s": 59.11,
+     "e": 59.71,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "seja",
+     "s": 59.71,
+     "e": 60.11,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 60.11,
+   "fim": 61.31,
+   "palavras": [
+    {
+     "t": "de",
+     "s": 60.11,
+     "e": 60.41,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "muita",
+     "s": 60.41,
+     "e": 60.79,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "paz",
+     "s": 60.79,
+     "e": 61.31,
+     "io": false,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 61.31,
+   "fim": 62.47,
+   "palavras": [
+    {
+     "t": "e",
+     "s": 61.31,
+     "e": 61.69,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "gratidão",
+     "s": 61.69,
+     "e": 62.29,
+     "io": true,
+     "serif": false
+    }
+   ]
+  },
+  {
+   "ini": 62.47,
+   "fim": 63.11,
+   "palavras": [
+    {
+     "t": "Muito",
+     "s": 62.47,
+     "e": 62.59,
+     "io": false,
+     "serif": false
+    },
+    {
+     "t": "obrigada",
+     "s": 62.59,
+     "e": 63.13,
+     "io": false,
+     "serif": false
+    }
+   ]
+  }
+ ]
+}

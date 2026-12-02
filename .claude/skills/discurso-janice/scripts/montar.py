@@ -11,6 +11,7 @@ import numpy as np
 
 PASTA = sys.argv[1]
 RAPIDO = '--rapido' in sys.argv
+SO_CORTE = '--so-corte' in sys.argv   # só o corte limpo: sem câmera, cor, sons e legenda queimada
 AQUI = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(PASTA, 'cortes.json')))
 P = json.load(open(os.path.join(PASTA, 'palavras.json')))
@@ -87,7 +88,7 @@ io_ts = [t for t in (t_seq(i) for i in C.get('destaques', {}).get('io', [])) if 
 serif_ts = [t for t in (t_seq(i) for i in C.get('destaques', {}).get('serif', [])) if t is not None]
 
 # ---------- câmera virtual (zoompan sobre a sequência inteira) ----------
-CAM = C.get('camera', {})
+CAM = {'ligada': False} if SO_CORTE else C.get('camera', {})
 def zoom_expr():
     T = f'(in/{FPS})'
     # base de cada trecho: alterna 1.00 / 1.10 a cada corte (disfarça o pulo) + empurrão lento dentro do trecho
@@ -114,7 +115,7 @@ camera = (f"scale={W * 2}:{H * 2}:flags=bicubic,"
           f"x='(iw-iw/zoom)/2+{TREME}*(iw/{W})/2*(sin(in/{FPS}*4.1)+0.6*sin(in/{FPS}*7.3+1.3))':"
           f"y='(ih-ih/zoom)*{fy_cam}+{TREME}*(ih/{H})/2*(sin(in/{FPS}*3.3+0.7)+0.6*sin(in/{FPS}*6.1))'")
 # ---------- cor: quente nas luzes, lilás nas sombras, contraste suave, vinheta e grão leve ----------
-COR = C.get('cor', True)
+COR = False if SO_CORTE else C.get('cor', True)
 grade = ("eq=contrast=1.07:saturation=1.12:brightness=0.005,"
          "colorbalance=rs=-0.015:bs=0.045:rm=0.015:bm=0.02:rh=0.035:gh=0.012:bh=-0.01,"
          "curves=all='0/0.025 0.25/0.225 0.75/0.785 1/0.985',"
@@ -242,6 +243,9 @@ open(os.path.join(PASTA, 'legendas.txt'), 'w').write('\n'.join(
 bruto = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', FONTE]))
 print(f'corte: {len(trechos)} trechos · bruto {bruto:.1f} s -> {DUR:.1f} s · {len(limpo)} legendas')
 
+if SO_CORTE:
+    print('Só o corte:', corte, '· legendas revisáveis em', os.path.join(PASTA, 'legendas.txt'))
+    sys.exit(0)
 final = os.path.join(PASTA, C.get('saida', 'final.mp4'))
 subprocess.run(['node', os.path.join(AQUI, 'legendas.cjs'), os.path.join(PASTA, 'legendas.json'), corte, final]
                + (['--rapido'] if RAPIDO else []), check=True)
