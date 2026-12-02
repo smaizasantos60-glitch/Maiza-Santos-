@@ -93,6 +93,7 @@ Python 3 com `faster-whisper` (`pip install faster-whisper`), Node 18+ com `play
 No primeiro uso o Whisper baixa o modelo da Hugging Face.
 
 ## Aprendizados
+- **ATENÇÃO (02/12): o estilo atual NÃO está aprovado.** A editora não gostou do resultado do vídeo da entrega de casas (itálico + moldura + câmera + cor + sons) e não quer isso como padrão. Ela vai mandar um vídeo editado por ela como referência. Até lá, antes de editar um vídeo novo, pergunte qual estilo usar; as notas abaixo são histórico do que foi tentado, não regras.
 - Legenda: **tudo em Instrument Serif Italic branco** (pedido de 02/12: "a itálica ficou muito bonita"), sombra bem leve, sem caixa; palavras aparecem quando ditas. Palavra-chave (`io`) dentro da **moldura de seleção** lilás com alças nos cantos (da referência); emoção (`serif`) em rosa #E4559F.
 - **Sempre** com câmera, cor e sons (a editora reclamou quando faltaram): zoom lento em cada trecho, zoom alternado a cada corte, soco de zoom + clique em cada palavra-chave, tremor leve de mão; cor quente com sombras lilás, vinheta e grão leve; whoosh nos cortes, pop nas palavras rosas.
 - **Tropeços escondidos:** o Whisper "limpa" a fala (ex.: "muitas, muitas alegrias, né, muito sucesso" saiu como "muitas alegrias, muito sucesso"). Antes de decidir o corte, retranscreva com o prompt de muletas cada trecho com palavra `longa` ou pausa estranha e corrija o `palavras.json` (inserindo as palavras com os tempos certos).
