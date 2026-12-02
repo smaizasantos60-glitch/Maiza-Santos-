@@ -1,18 +1,11 @@
 {
- "cartao": {
-  "x": 90,
-  "y": 800,
-  "w": 900,
-  "h": 600,
-  "raio": 40
- },
  "itens": [
   {
    "arquivo": "broll/IMG_9237.MOV",
    "ini": 3.4,
    "fim": 5.6,
    "src": 1.0,
-   "cy": 0.55,
+   "cy": 0.5,
    "frase": "esta casa é minha"
   },
   {
@@ -20,7 +13,7 @@
    "ini": 8.6,
    "fim": 11.6,
    "src": 0.3,
-   "cy": 0.3,
+   "cy": 0.5,
    "frase": "742 novos endereços"
   },
   {
@@ -28,7 +21,7 @@
    "ini": 12.5,
    "fim": 15.8,
    "src": 0.0,
-   "cy": 0.55,
+   "cy": 0.5,
    "frase": "as famílias vão desenhar seu futuro"
   },
   {
@@ -52,7 +45,7 @@
    "ini": 27.4,
    "fim": 31.0,
    "src": 2.9,
-   "cy": 0.55,
+   "cy": 0.5,
    "frase": "Que essas chaves abram"
   },
   {
@@ -60,7 +53,7 @@
    "ini": 37.2,
    "fim": 40.1,
    "src": 3.5,
-   "cy": 0.72,
+   "cy": 0.5,
    "frase": "acima de tudo, felicidade"
   },
   {
@@ -68,7 +61,7 @@
    "ini": 40.3,
    "fim": 43.8,
    "src": 1.0,
-   "cy": 0.45,
+   "cy": 0.5,
    "frase": "Um bairro novo, ele ganha a vida"
   },
   {
@@ -76,7 +69,7 @@
    "ini": 43.9,
    "fim": 46.0,
    "src": 0.5,
-   "cy": 0.6,
+   "cy": 0.5,
    "frase": "quando as pessoas chegam"
   },
   {
@@ -84,7 +77,7 @@
    "ini": 46.0,
    "fim": 48.4,
    "src": 0.0,
-   "cy": 0.6,
+   "cy": 0.5,
    "frase": "quando as crianças passam a brincar"
   },
   {
@@ -92,8 +85,9 @@
    "ini": 53.8,
    "fim": 56.6,
    "src": 1.0,
-   "cy": 0.45,
+   "cy": 0.5,
    "frase": "Parabéns a todos os envolvidos"
   }
- ]
+ ],
+ "modo": "tela_cheia"
 }

@@ -77,7 +77,7 @@ Saem: `corte.mp4` (só o corte), `legendas.txt` (para revisar), `final.mp4`.
 ## 3b. Camadas de apoio (B-roll), quando a editora mandar vídeos ou fotos do evento
 1. Faça uma folha de prévias de cada arquivo (`ffmpeg -i X -vf "fps=6/<dur>,scale=150:-1,tile=6x1" -frames:v 1 X.jpg`) e **confira o nome de cada uma isoladamente** antes de mapear: já troquei duas cenas por ler a folha empilhada na ordem errada.
 2. Para cada frase forte, escolha a cena que **mostra o que ela está dizendo** (chave na frase das chaves, crianças em "crianças", papel picado em "felicidade", casa em "bairro novo", autoridades em "parceria"). Entre 2 e 4 s cada, sem cobrir o gancho inteiro.
-3. Escreva `camadas.json` (formato no topo de `scripts/camadas.py`) e rode `python3 -I scripts/camadas.py discursos/<pasta>`: sai `camadas.mp4`, com cartão arredondado, borda clara, sombra, entrada subindo e uma leve aproximação dentro do cartão. O cartão padrão (x 90, y 800, 900x600) fica abaixo do rosto e acima da legenda.
+3. Escreva `camadas.json` (formato no topo de `scripts/camadas.py`) e rode `python3 -I scripts/camadas.py discursos/<pasta>`: sai `camadas.mp4`. **Padrão: tela cheia** — a cena cobre a Janice inteira enquanto a voz dela continua (é o B-roll que a editora pediu: "camada" = vídeo por cima, cobrindo tudo, não um cartão pequeno). Fusão de 0,12 s na entrada e na saída e leve aproximação dentro da cena. `"modo": "cartao"` existe, mas a editora não quer.
 
 ## 4. Conferir antes de entregar
 Extraia quadros (`ffmpeg -ss <s> -i final.mp4 -frames:v 1 q.jpg`) do início, de cada zoom e do fim, e olhe:
