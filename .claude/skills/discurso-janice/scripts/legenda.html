@@ -14,18 +14,18 @@
 html,body{background:transparent;overflow:hidden}
 #palco{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:var(--sans);color:#fff;transform-origin:0 0}
 
-/* legenda: uma linha curta, palavra por palavra */
-.leg{position:absolute;left:70px;right:70px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:100px;line-height:1.1;letter-spacing:.5px;white-space:nowrap}
+/* legenda (estilo da referência): palavras em sans limpa, branca; a palavra-chave em itálico
+   serifado lilás dentro de uma moldura de seleção fina, com alças nos cantos */
+.leg{position:absolute;left:60px;right:60px;text-align:center;font-family:var(--sans);font-weight:500;font-size:58px;line-height:1.25;letter-spacing:0;white-space:nowrap}
 .linha{display:inline-block}
-.p{display:inline-block;margin:0 .11em;position:relative;text-shadow:0 0 10px rgba(30,10,45,.38),0 1px 2px rgba(30,10,45,.3)}
-.p.serif{font-size:1.08em;padding:0 .04em;color:#F48CC4;
-}
-.p.io .txt{color:#C9A2FF}
-.io .fundo,.io .col{display:none!important}
-.io .fundo{position:absolute;inset:.12em -.02em .02em;border-radius:.16em;background:var(--grad);opacity:.92;transform-origin:50% 50%;box-shadow:0 10px 40px rgba(138,63,216,.55)}
-.io .col{position:absolute;top:-.1em;bottom:-.1em;width:.24em;border:.075em solid var(--claro)}
-.io .col.e{left:-.14em;border-right:none;border-radius:.1em 0 0 .1em}.io .col.d{right:-.14em;border-left:none;border-radius:0 .1em .1em 0}
-.io .txt{position:relative}
+.p{display:inline-block;margin:0 .14em;position:relative;vertical-align:baseline;text-shadow:0 0 10px rgba(30,10,45,.38),0 1px 2px rgba(30,10,45,.3)}
+.p.serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3em;line-height:.9;color:#F27BBE}
+.p.io{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3em;line-height:.9;padding:.04em .32em .08em .22em;margin:0 .16em}
+.io .txt{position:relative;color:#F6EDFF}
+.io .fundo{position:absolute;inset:0;border:3px solid #D2B0FF;background:rgba(120,58,200,.52);transform-origin:0 50%}
+.io .h{position:absolute;display:block;width:15px;height:15px;margin:-7.5px;background:#B57BEE;border:2.5px solid #fff;box-shadow:0 0 4px rgba(30,10,45,.4)}
+.io .h1{left:0;top:0}.io .h2{right:0;top:0}.io .h3{left:0;bottom:0}.io .h4{right:0;bottom:0}
+.io .h2{margin:-7.5px -7.5px 0 0}.io .h3{margin:0 0 -7.5px -7.5px}.io .h4{margin:0 -7.5px -7.5px 0}
 
 /* nome (lower third) */
 .nome{position:absolute;left:90px;display:flex;align-items:stretch;gap:26px}

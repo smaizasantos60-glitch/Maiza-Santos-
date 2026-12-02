@@ -19,7 +19,7 @@
     const ps = l.palavras.map(w => {
       const s = document.createElement('span');
       s.className = 'p' + (w.io ? ' io' : '') + (w.serif ? ' serif' : '');
-      if (w.io) s.innerHTML = `<i class="fundo"></i><i class="col e"></i><i class="col d"></i><span class="txt">${w.t}</span>`;
+      if (w.io) s.innerHTML = `<i class="fundo"></i><i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i><span class="txt">${w.t}</span>`;
       else s.textContent = w.t;
       linha.appendChild(s); return { w, s };
     });
@@ -51,22 +51,24 @@
       for (const { w, s } of L.ps) {
         const p = clamp((t - w.s) / ANIM);
         const dita = t >= w.s;
-        if (!dita) { s.style.opacity = '.5'; s.style.transform = 'none'; }
+        // a palavra só aparece quando é dita: entra rápido, subindo um pouco
+        if (!dita) { s.style.opacity = '0'; s.style.transform = 'none'; }
         else {
-          s.style.opacity = '1';
-          const sc = 1 + 0.09 * (1 - out(p)) * Math.sin(p * Math.PI);   // pulinho leve na palavra dita
-          s.style.transform = `scale(${sc.toFixed(4)})`;
+          const e = out(clamp((t - w.s) / 0.14));
+          s.style.opacity = String(e);
+          s.style.transform = `translateY(${((1 - e) * 10).toFixed(2)}px)`;
         }
         if (w.io) {
-          const pi = dita ? mola(clamp((t - w.s) / 0.32)) : 0;
-          s.querySelector('.fundo').style.transform = `scaleX(${pi.toFixed(4)})`;
-          s.querySelector('.fundo').style.opacity = String(0.92 * Math.min(1, pi * 1.4));
-          s.querySelector('.col.e').style.transform = `translateX(${((1 - pi) * -0.5).toFixed(3)}em)`;
-          s.querySelector('.col.d').style.transform = `translateX(${((1 - pi) * 0.5).toFixed(3)}em)`;
-          s.querySelector('.col.e').style.opacity = s.querySelector('.col.d').style.opacity = dita ? '1' : '0';
-          if (dita && t - w.s < 0.4) chave.push('i' + q(t - w.s));
+          // a moldura de seleção se desenha da esquerda para a direita e as alças surgem nos cantos
+          const pi = dita ? out(clamp((t - w.s) / 0.18)) : 0;
+          const f = s.querySelector('.fundo');
+          f.style.transform = `scaleX(${pi.toFixed(4)})`;
+          f.style.opacity = String(Math.min(1, pi * 2));
+          const ha = dita ? mola(clamp((t - w.s - 0.08) / 0.24)) : 0;
+          s.querySelectorAll('.h').forEach(h => { h.style.opacity = String(Math.min(1, ha * 2)); h.style.transform = `scale(${ha.toFixed(3)})`; });
+          if (dita && t - w.s < 0.6) chave.push('i' + q(t - w.s));
         }
-        chave.push(dita ? (p < 1 ? 'w' + q(t - w.s) : 'd') : 'n');
+        chave.push(dita ? (t - w.s < 0.14 ? 'w' + q(t - w.s) : 'd') : 'n');
       }
     }
     if (nome) {
