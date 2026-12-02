@@ -1,0 +1,24 @@
+F000 |    0.00-   8.00 | pausa  0.0 | w0-w22 | longa | de dois mil e vinte e seis vai ficar registrado na história de Lucas do Rio Verde e na vida de todos nós.
+F001 |    8.64-  10.94 | pausa  0.6 | w23-w26 | longa | Nada se faz sozinho.
+F002 |   11.32-  14.90 | pausa  0.4 | w27-w33 | longa | E através dessa parceria dos governos federal,
+F003 |   15.66-  21.38 | pausa  0.8 | w34-w46 | longa | estadual e municipal temos a honra de testemunhar e fazer parte deste momento.
+F004 |   21.74-  23.68 | pausa  0.4 | w47-w49 | longa | Hoje serão entregues
+F005 |   24.76-  31.36 | pausa  1.1 | w50-w60 | longa | 742 novos endereços, lugar onde as famílias vão desenhar seu futuro,
+F006 |   32.04-  35.20 | pausa  0.7 | w61-w66 | longa | construir histórias que ultrapassarão as gerações.
+F007 |   35.84-  42.80 | pausa  0.6 | w67-w80 | longa | E nós, todos os envolvidos, ficamos com a certeza que estamos no caminho certo,
+F008 |   43.46-  57.86 | pausa  0.7 | w81-w112 | longa,muleta | felizes, pois sabemos que aqui está o Núcleo de Anos, o suor do trabalho e a sensibilidade dos governos em fazer a sua parte, cuidando das pessoas e fortalecendo a nossa cidade.
+F009 |   58.58-  63.92 | pausa  0.7 | w113-w123 | muleta | A partir de hoje, todos poderão dizer, esta casa é minha.
+F010 |   64.56-  66.68 | pausa  0.6 | w124-w131 | - | Quem de nós já não passou por isso?
+F011 |   67.34-  86.44 | pausa  0.7 | w132-w168 | longa | Lembro muito bem que em 2013, quando ingressamos na refeitura, no lançamento do No primeiro programa Minha Casa, Minha Vida, logo após o governador Davido Piveta, o que era nosso prefeito, chamou a nossa equipe e disse,
+F012 |   87.54-  99.30 | pausa  1.1 | w169-w191 | longa | quero que os cadastros habitacionais sejam feitos nas casas das pessoas, porque lá vocês conseguirão ver de perto a realidade de cada família.
+F013 |   99.30- 111.90 | pausa  0.0 | w192-w219 | muleta | E foi a partir daí que o nosso envolvimento se tornou ainda maior, pois conseguimos ver e entender melhor o sonho de todos terem a sua casa própria.
+F014 |  112.60- 118.76 | pausa  0.7 | w220-w232 | longa | Até hoje as pessoas nos procuram, nos abordam na rua e nos agradecem.
+F015 |  119.10- 125.12 | pausa  0.3 | w233-w246 | longa | E hoje também as pessoas nos procuram para pedir ajuda em relação à alimentação.
+F016 |  125.12- 136.18 | pausa  0.0 | w247-w269 | longa | Tenho certeza que alguns de vocês também nos procuraram e nós sempre orientamos para que procurassem a construtora Pacaimbu que ia dar certo.
+F017 |  136.42- 139.82 | pausa  0.2 | w270-w277 | - | E hoje chegou este dia para todos vocês.
+F018 |  140.30- 153.02 | pausa  0.5 | w278-w303 | longa,muleta | Que essas chaves abram não somente a porta da frente, mas a porta para uma vida nova, cheia de paz, prosperidade e, acima de tudo, felicidade.
+F019 |  153.02- 166.58 | pausa  0.0 | w304-w331 | longa,muleta | Um bairro novo ganha a vida quando as pessoas chegam, quando as crianças passam a brincar perto de casa e quando a comunidade se ajuda e cresce junto.
+F020 |  167.66- 176.06 | pausa  1.1 | w332-w347 | longa | Já pensaram quantas famílias continuam aguardando a sua vez para realizar o sonho da casa própria?
+F021 |  176.06- 194.60 | pausa  0.0 | w348-w379 | longa | Por isso, este momento é de celebrar esta grande conquista, mas também de renovar o compromisso de seguir avançando com responsabilidade e respeito ao dinheiro público que garante a realização deste sonho.
+F022 |  194.92- 203.40 | pausa  0.3 | w380-w397 | longa | Parabéns a todos os envolvidos e que este Natal e Ano Novo seja de muita paz e gratidão.
+F023 |  203.58- 204.24 | pausa  0.2 | w398-w399 | - | Muito obrigada.
