@@ -1,0 +1,98 @@
+/* Editei.ia — estilo "Timeline Viva" — 1080x1920 */
+:root{
+  --bg:#000000; --surface:#111114; --line:#2A2A31; --ink:#FFFFFF; --muted:#A3A3AD; --off:#55555F;
+  --brand-light:#4FB8FF; --brand:#1A3FFF; --on-brand:#FFFFFF;
+  --grad:linear-gradient(135deg,var(--brand-light),var(--brand));
+  --sans:"Poppins","Montserrat",system-ui,sans-serif;
+  --serif:"Instrument Serif","Lora","Playfair Display",Georgia,serif;
+}
+body{ --grad:linear-gradient(135deg,var(--brand-light),var(--brand)); }
+body.tema-laranja{ --brand-light:#FF8A04; --brand:#FF6A04; --on-brand:#000000; }
+/* lilás + rosa (Janice Ribeiro) */
+body.tema-lilas{ --brand-light:#D4A8FF; --brand:#8A3FD8; --on-brand:#FFFFFF;
+  --grad:linear-gradient(135deg,#F48CC4 0%,#C08BF2 48%,#8A3FD8 100%); }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink);transform-origin:0 0}
+
+/* fundo */
+.brilho{position:absolute;inset:0;background:
+  radial-gradient(900px 760px at 85% -6%, color-mix(in srgb,var(--brand) 42%,transparent), transparent 70%),
+  radial-gradient(700px 520px at 5% 108%, color-mix(in srgb,var(--brand-light) 14%,transparent), transparent 70%)}
+.piso{position:absolute;left:-60%;right:-60%;bottom:-40px;height:820px;transform:perspective(720px) rotateX(63deg);transform-origin:50% 100%}
+.faixa{position:absolute;left:0;right:0;height:118px;border-top:3px solid #3A3A44}
+.clipe{position:absolute;top:18px;height:80px;border-radius:40px;background:rgba(255,255,255,.13)}
+.clipe.b{background:color-mix(in srgb,var(--brand) 72%,transparent)}
+.clipe.l{background:color-mix(in srgb,var(--brand-light) 45%,transparent)}
+.piso-fade{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(#000 0%,rgba(0,0,0,.45) 32%,transparent 62%)}
+
+/* cenas */
+.cena{position:absolute;inset:0;will-change:transform,filter,opacity}
+.cam{position:absolute;inset:0;transform-origin:50% 42%}
+.cena.branca{background:#FFFFFF;color:#111}
+
+/* legenda */
+.frase{position:absolute;left:110px;right:110px;top:1110px;text-align:center;font-weight:600;font-size:64px;line-height:1.16;letter-spacing:-1px}
+.frase .p{display:inline-block;margin:0 .14em;color:var(--off)}
+.frase .p.serif{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.22em;letter-spacing:0}
+.frase .p.io{position:relative;padding:0 .16em}
+.io .fundo{position:absolute;inset:-.06em -.02em;background:color-mix(in srgb,var(--brand) 30%,transparent);transform-origin:50% 50%}
+.io .col{position:absolute;top:-.14em;bottom:-.14em;width:.26em;border:.08em solid var(--brand-light)}
+.io .col.e{left:-.12em;border-right:none}.io .col.d{right:-.12em;border-left:none}
+.io .txt{position:relative}
+.branca .frase .p{color:#C9C9CF}
+
+.impacto{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:200px;line-height:1;letter-spacing:-6px;text-transform:uppercase}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* card de vidro */
+.card{position:absolute;border-radius:40px;background:rgba(255,255,255,.06);border:2px solid color-mix(in srgb,var(--brand-light) 45%,transparent);
+  box-shadow:0 60px 120px rgba(0,0,0,.7),inset 0 0 80px color-mix(in srgb,var(--brand) 22%,transparent);backdrop-filter:blur(30px);padding:44px}
+.card .topo{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:30px}
+.card .status{color:var(--brand-light);font-size:24px}
+.trilha{display:flex;gap:12px;margin-top:22px}
+.trilha div{height:58px;border-radius:29px;transform-origin:0 50%}
+.cab{position:absolute;width:5px;background:var(--brand-light);box-shadow:0 0 22px var(--brand-light)}
+.cab:before{content:"";position:absolute;top:-24px;left:-14px;width:33px;height:28px;background:var(--brand-light);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.tag{position:absolute;padding:16px 30px;border-radius:40px;font-weight:500;font-size:26px;letter-spacing:3px;background:rgba(17,17,20,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 20px 40px rgba(0,0,0,.6);white-space:nowrap}
+.tag.on{background:var(--grad);border-color:transparent;color:var(--on-brand)}
+
+/* checklist */
+.item{display:flex;align-items:center;gap:26px;font-size:40px;font-weight:500;margin:30px 0}
+.caixa{width:56px;height:56px;border-radius:16px;border:3px solid #3A3A44;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;flex:none}
+.caixa.ok{background:var(--grad);border-color:transparent;color:var(--on-brand)}
+
+/* contador */
+.rotulo{font-size:30px;letter-spacing:7px;color:var(--muted);font-weight:500;text-transform:uppercase}
+.numero{font-size:170px;font-weight:700;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.barra{height:30px;border-radius:15px;background:#2A2A31;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:15px;background:var(--grad);box-shadow:0 0 30px var(--brand)}
+
+/* fluxo */
+.no{position:absolute;left:190px;width:700px;height:112px;border-radius:30px;display:flex;align-items:center;gap:26px;padding:0 34px;font-size:36px;font-weight:600;background:rgba(17,17,20,.9);border:2px solid #2A2A31}
+.no .n{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#2A2A31}
+.no.on{border-color:var(--brand-light);box-shadow:0 0 40px color-mix(in srgb,var(--brand) 40%,transparent)}
+.no.on .n{background:var(--grad);color:var(--on-brand)}
+.liga{position:absolute;left:537px;width:6px;background:var(--grad);transform-origin:50% 0}
+
+/* cta */
+.comentario{position:absolute;left:150px;right:150px;height:170px;border-radius:85px;background:#18181C;border:2px solid color-mix(in srgb,var(--brand-light) 40%,#2A2A31);display:flex;align-items:center;justify-content:center;padding:0 50px;font-size:84px;font-weight:700;letter-spacing:2px;gap:10px;box-shadow:0 0 60px color-mix(in srgb,var(--brand) 25%,transparent)}
+.cursor{width:5px;height:84px;background:var(--brand-light)}
+.dm{position:absolute;left:150px;right:150px;border-radius:36px;background:rgba(24,24,28,.96);border:2px solid #2A2A31;padding:34px 40px;display:flex;gap:28px;align-items:center;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.dm .av{width:90px;height:90px;border-radius:45px;background:var(--grad);flex:none}
+.dm b{display:block;font-size:34px}.dm span{font-size:30px;color:var(--muted)}
+
+/* assinatura */
+.logo-txt{font-weight:700;font-size:170px;letter-spacing:-4px}
+.logo-txt .ia{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{font-size:40px;letter-spacing:16px;font-weight:600;margin-top:10px}
+
+/* transição playhead */
+#playhead{position:absolute;top:0;bottom:0;width:8px;background:var(--brand-light);box-shadow:0 0 40px 8px var(--brand-light);z-index:50;display:none}
+#playhead:before{content:"";position:absolute;top:0;left:-22px;width:52px;height:46px;background:var(--brand-light);clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+#flash{position:absolute;inset:0;background:#fff;z-index:60;opacity:0;pointer-events:none}
+
+/* Modo Rosto: fundo transparente para sobrepor no Premiere */
+body.transparente, body.transparente #palco{background:transparent}
+body.transparente .brilho, body.transparente .piso, body.transparente .piso-fade{display:none}
