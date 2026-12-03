@@ -63,6 +63,7 @@
   .info{left:110px;right:110px;height:220px;display:flex;align-items:center;gap:40px;padding:0 50px}
   .info .emoji{font-size:110px}
   .info .t{font-family:"Inter Display",Inter;font-weight:900;font-size:68px;color:var(--ink)}
+  .rec{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
   .gift{position:absolute;width:300px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:40px}
   .gift .emoji{font-size:130px}
 </style>
@@ -99,13 +100,7 @@
   <div class="a center" id="s2p" style="top:250px"><span class="pill gold">PASSO 1</span></div>
   <div class="a center h2" id="s2t1" style="top:360px">Acesse o site da<br><span class="gold">Prefeitura</span></div>
   <div class="a center h2" id="s2t2" style="top:360px">Clique no banner<br><span class="gold">da campanha</span></div>
-  <div class="a phone" id="s2ph"><div class="screen">
-    <div class="urlbar"><div>🔒 site da Prefeitura</div></div>
-    <div class="site-h"><b>PREFEITURA MUNICIPAL</b><span>Lucas do Rio Verde</span></div>
-    <div class="stub" style="width:60%"></div><div class="stub" style="width:80%"></div>
-    <div class="banner" id="s2ban"><div class="emoji" style="font-size:110px">🎄</div><div><div class="t">Árvore da Esperança 2026</div><div class="s">Adote uma família ›</div></div></div>
-    <div class="stub" style="width:70%"></div><div class="stub" style="width:50%"></div><div class="stub" style="width:75%"></div><div class="stub" style="width:40%"></div>
-  </div></div>
+  <div class="a phone" id="s2ph"><div class="screen"><img class="rec" id="s2img"></div></div>
   <div class="tap" id="s2tap"></div>
   <div class="finger emoji" id="s2f">👆</div>
 </div>
@@ -117,28 +112,7 @@
     <div class="step" id="st0">Escolha a família</div><div class="step" id="st1">Adotar</div>
     <div class="step" id="st2">Nome e telefone</div><div class="step" id="st3">Salvar</div>
   </div>
-  <div class="a phone" id="s3ph" style="top:560px"><div class="screen" id="s3scr">
-    <div class="urlbar"><div>🔒 Árvore da Esperança</div></div>
-    <div style="padding:30px 28px 0;font-size:34px;font-weight:900">Famílias para adoção</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 28px">
-      <div class="fam" id="fam0"><div class="ic emoji">🏠</div><div class="n">Família 08</div><div class="p">4 pessoas</div></div>
-      <div class="fam" id="fam1"><div class="ic emoji">🏠</div><div class="n">Família 15</div><div class="p">3 pessoas</div></div>
-      <div class="fam" id="fam2"><div class="ic emoji">🏠</div><div class="n">Família 21</div><div class="p">5 pessoas</div></div>
-      <div class="fam" id="fam3"><div class="ic emoji">🏠</div><div class="n">Família 32</div><div class="p">2 pessoas</div></div>
-    </div>
-    <div class="btn" id="adotar" style="margin:10px 28px 0">Adotar</div>
-    <div class="form" id="form">
-      <div style="font-size:36px;font-weight:900">Adotar a Família 08</div>
-      <div class="lbl">Nome</div><div class="field" id="fNome"></div>
-      <div class="lbl">Telefone</div><div class="field" id="fTel"></div>
-      <div class="chk"><div class="box" id="chk"></div>Não sou um robô</div>
-      <div class="btn" id="salvar">Salvar</div>
-    </div>
-    <div id="ok" style="position:absolute;inset:0;background:rgba(31,107,74,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
-      <div style="width:200px;height:200px;border-radius:50%;background:#fff;color:var(--green);font-size:150px;font-weight:900;display:flex;align-items:center;justify-content:center">✓</div>
-      <div style="font-size:52px;font-weight:900;margin-top:40px;text-align:center">Família<br>adotada!</div>
-    </div>
-  </div></div>
+  <div class="a phone" id="s3ph" style="top:560px"><div class="screen"><img class="rec" id="s3img"></div></div>
   <div class="tap" id="s3tap"></div>
   <div class="finger emoji" id="s3f">👆</div>
 </div>
@@ -163,10 +137,13 @@
 
 <!-- CENA 7: confira no site -->
 <div class="scene" id="s6">
-  <div class="a center h2" id="s6t" style="top:380px">Confira no site</div>
-  <div class="a card info" id="s6a" style="top:650px"><div class="emoji">📍</div><div class="t">Endereço</div></div>
-  <div class="a card info" id="s6b" style="top:910px"><div class="emoji">🕒</div><div class="t">Horário</div></div>
-  <div class="a center body" id="s6c" style="top:1190px">da sua unidade</div>
+  <div class="a center h2" id="s6t" style="top:300px">Confira no site o<br><span class="gold">endereço e o horário</span></div>
+  <div class="a card" id="s6img" style="left:90px;top:560px;width:900px;height:544px;overflow:hidden;border-radius:36px;padding:0">
+    <img src="tela/entrega.jpg" style="display:block;width:900px;height:544px">
+    <div id="s6hl" style="position:absolute;left:12px;top:364px;width:876px;height:168px;border:7px solid var(--gold);border-radius:18px;opacity:0"></div>
+  </div>
+  <div class="a center" id="s6a" style="top:1150px"><span class="pill gold">📍 Endereço</span>&nbsp;&nbsp;<span class="pill gold">🕒 Horário</span></div>
+  <div class="a center body" id="s6c" style="top:1280px;padding:0 100px">aparecem no comprovante,<br>depois que você adota</div>
 </div>
 
 <!-- CENA 8: encerramento -->
@@ -279,6 +256,33 @@ function drawFx(t) {
   });
 }
 
+// ===== gravação de tela real =====
+const SEG2 = [[15.9, 18.4, 8.3, 10.0], [18.4, 20.65, 13.9, 15.3], [20.65, 22.9, 15.3, 18.3]];
+const SEG3 = [[22.3, 23.45, 21.0, 22.8], [23.45, 25.0, 28.3, 30.4], [25.0, 25.95, 30.6, 36.6], [25.95, 26.8, 36.9, 38.9], [26.8, 27.95, 'form'], [27.95, 99, 'parabens']];
+const pending = [];
+function setRec(id, segs, t) {
+  let s = segs.find(g => t < g[1]) || segs[segs.length - 1], src;
+  if (typeof s[2] === 'string') src = 'tela/' + s[2] + '.jpg';
+  else { const st = s[2] + (s[3] - s[2]) * cl((t - s[0]) / (s[1] - s[0]));
+    const i = Math.max(0, Math.min(929, Math.round((st - 8) * 30)));
+    src = 'tela/seq/' + String(i).padStart(5, '0') + '.jpg'; }
+  const img = $(id);
+  if (img.getAttribute('src') !== src) { img.setAttribute('src', src); pending.push(img.decode().catch(() => {})); }
+}
+function finger(tapId, fId, taps, t, t0, t1) {
+  const f = $(fId), tap = $(tapId);
+  let fx = taps[0][1] + 180, fy = taps[0][2] + 260;
+  taps.forEach(([m, x, y], i) => { const k = eo(p(t, m - 0.45, 0.4));
+    const px = i ? taps[i - 1][1] : x + 180, py = i ? taps[i - 1][2] : y + 260;
+    if (t >= m - 0.45) { fx = px + (x - px) * k; fy = py + (y - py) * k; } });
+  f.style.left = (fx - 30) + 'px'; f.style.top = (fy - 10) + 'px';
+  f.style.opacity = p(t, t0, 0.3) * (1 - p(t, t1, 0.3));
+  let shown = 0;
+  taps.forEach(([m, x, y]) => { const k = p(t, m, 0.45); if (k > 0 && k < 1) {
+    tap.style.left = (x - 60) + 'px'; tap.style.top = (y - 60) + 'px'; tap.style.transform = `scale(${0.4 + k * 1.3})`; shown = 1 - k; } });
+  tap.style.opacity = shown;
+}
+
 // ===== render(t) =====
 function typed(el, txt, t, a, d) { const n = Math.round(txt.length * p(t, a, d)); el.textContent = txt.slice(0, n) + (n > 0 && n < txt.length ? '|' : ''); }
 
@@ -300,57 +304,25 @@ window.render = function (t) {
     pop('s1g1', t, (M.choco ?? a + 6.3) + 0.3, { dy: 100, sc: 0.7 });
     pop('s1g2', t, M.brinq ?? a + 7.4, { dy: 100, sc: 0.7 }); }
 
-  // CENA 3
+  // CENA 3 (gravação real)
   { const a = S[2], tb = M.banner ?? a + 3.9;
     pop('s2p', t, a, { sc: 0.6 });
     pop('s2t1', t, a + 0.15, { out: tb - 0.35 }); pop('s2t2', t, tb);
     pop('s2ph', t, a + 0.2, { dy: 200, sc: 0.96 });
-    const ban = $('s2ban'); const kb = p(t, tb + 0.4, 0.25);
-    ban.style.transform = `scale(${1 - 0.05 * Math.sin(kb * Math.PI)})`;
-    ban.style.boxShadow = `0 0 0 ${kb * 10}px rgba(244,195,79,${0.9 * kb})`;
-    const r = tapAt('s2tap', 's2f', 540, 1060, t, tb + 0.4);
-    const f = $('s2f'); f.style.left = (520 + (1 - eo(r.kf)) * 200) + 'px'; f.style.top = (1060 + (1 - eo(r.kf)) * 300) + 'px';
-    f.style.opacity = r.kf * (1 - p(t, tb + 1.4, 0.3)); }
+    setRec('s2img', SEG2, t);
+    finger('s2tap', 's2f', [[tb + 0.5, 538, 1136]], t, tb - 0.2, tb + 1.3); }
 
-  // CENA 4
+  // CENA 4 (gravação real)
   { const a = S[3];
     const tc = M.cartao ?? a + 0.9, ta = M.adotar ?? a + 2.0, tn = M.nome ?? a + 2.7, ts = M.salvar ?? a + 4.6;
     pop('s3p', t, a, { sc: 0.6 }); pop('s3steps', t, a + 0.1);
     pop('s3ph', t, a + 0.15, { dy: 200, sc: 0.96 });
-    const marks = [tc, ta, tn, ts];
-    marks.forEach((m, i) => { const k = p(t, m, 0.25), el = $('st' + i);
+    [tc, ta, tn, ts].forEach((m, i) => { const k = p(t, m, 0.25), el = $('st' + i);
       el.style.background = k > 0.5 ? 'var(--gold)' : 'rgba(255,255,255,.12)';
       el.style.color = k > 0.5 ? 'var(--ink)' : 'rgba(255,255,255,.55)';
       el.style.transform = `scale(${1 + 0.12 * Math.sin(k * Math.PI)})`; });
-    // selecionar cartão
-    const ks = p(t, tc + 0.3, 0.25);
-    $('fam0').style.borderColor = ks > 0.5 ? 'var(--green2)' : '#e1e6e3';
-    $('fam0').style.background = ks > 0.5 ? '#e5f4ec' : '#fff';
-    const ka = p(t, ta + 0.2, 0.25);
-    $('adotar').style.transform = `scale(${1 - 0.06 * Math.sin(ka * Math.PI)})`;
-    // formulário
-    const kfm = eo(p(t, ta + 0.45, 0.4));
-    $('form').style.transform = `translateY(${(1 - kfm) * 900}px)`;
-    typed($('fNome'), 'Maria da Silva', t, tn, 0.6);
-    typed($('fTel'), '(65) 9 9999-0000', t, tn + 0.65, 0.6);
-    const kc = p(t, ts - 0.7, 0.2); $('chk').textContent = kc > 0.5 ? '✓' : '';
-    $('chk').style.borderColor = kc > 0.5 ? '#1f9d55' : '#8a9aa3';
-    const kv = p(t, ts + 0.15, 0.25); $('salvar').style.transform = `scale(${1 - 0.06 * Math.sin(kv * Math.PI)})`;
-    const ko = p(t, ts + 0.45, 0.3); $('ok').style.opacity = ko;
-    $('ok').firstElementChild.style.transform = `scale(${eb(ko)})`;
-    // dedo
-    let fx = 380, fy = 900, vis = 0;
-    const path = [[tc, 360, 870], [ta, 540, 1270], [ts - 0.7, 330, 1515], [ts, 540, 1630]];
-    for (let i = 0; i < path.length; i++) {
-      const [m, x, y] = path[i], prev = path[i - 1] || [m - 0.6, 700, 1700];
-      const k = eo(p(t, m - 0.45, 0.4));
-      if (t >= m - 0.45) { fx = prev[1] + (x - prev[1]) * k; fy = prev[2] + (y - prev[2]) * k; }
-    }
-    vis = p(t, tc - 0.6, 0.3) * (1 - p(t, ts + 0.5, 0.3));
-    const f = $('s3f'); f.style.left = (fx - 20) + 'px'; f.style.top = (fy) + 'px'; f.style.opacity = vis;
-    const tap = $('s3tap'); let shown = 0;
-    path.forEach(([m, x, y]) => { const k = p(t, m, 0.45); if (k > 0 && k < 1) { tap.style.left = (x - 60) + 'px'; tap.style.top = (y - 60) + 'px'; tap.style.transform = `scale(${0.4 + k * 1.3})`; shown = 1 - k; } });
-    tap.style.opacity = shown; }
+    setRec('s3img', SEG3, t);
+    finger('s3tap', 's3f', [[ta, 539, 1208], [ts, 383, 1122]], t, ta - 0.7, ts + 0.3); }
 
   // CENA 5
   { const a = S[4];
@@ -374,7 +346,10 @@ window.render = function (t) {
 
   // CENA 7
   { const a = S[6];
-    pop('s6t', t, a); pop('s6a', t, M.ender ?? a + 1.0, { dy: 80 }); pop('s6b', t, M.hora ?? a + 1.8, { dy: 80 }); pop('s6c', t, a + 2.4); }
+    pop('s6t', t, a); pop('s6img', t, a + 0.2, { dy: 120 });
+    const kh = p(t, M.ender ?? a + 1.0, 0.35); $('s6hl').style.opacity = kh;
+    $('s6hl').style.transform = `scale(${1.08 - 0.08 * eo(kh)})`;
+    pop('s6a', t, M.ender ?? a + 1.0, { sc: 0.7 }); pop('s6c', t, (M.hora ?? a + 1.8) + 0.3); }
 
   // CENA 8
   { const a = S[7];
@@ -385,6 +360,7 @@ window.render = function (t) {
     pop('s7d', t, (M.gesto ?? a + 4.3) + 1.9, { sc: 0.7 }); }
 
   $('fade').style.opacity = p(t, TOTAL - 0.6, 0.6);
+  return Promise.all(pending.splice(0));
 };
 window.TOTAL = TOTAL;
 if (!window.__render) window.render(parseFloat(location.hash.slice(1)) || 3);
