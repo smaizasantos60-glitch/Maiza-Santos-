@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Árvore da Esperança 2026</title>
+<style>
+  :root{
+    --night:#0b1f33; --night2:#123a4a; --green:#1f6b4a; --green2:#2f8a5f;
+    --gold:#f4c34f; --red:#d23a3f; --cream:#fff7e8; --ink:#14283a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night)}
+  body{font-family:Inter,sans-serif;color:var(--cream)}
+  #bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 10%,#1d4f63 0%,var(--night) 60%,#071423 100%)}
+  #fx{position:absolute;inset:0}
+  .scene{position:absolute;inset:0;opacity:0}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .center{left:0;right:0;text-align:center}
+  .kicker{font-weight:700;font-size:46px;letter-spacing:6px;text-transform:uppercase;color:var(--gold)}
+  .h1{font-family:"Inter Display",Inter,sans-serif;font-weight:900;font-size:96px;line-height:1.02;letter-spacing:-1.5px}
+  .h2{font-family:"Inter Display",Inter,sans-serif;font-weight:800;font-size:70px;line-height:1.08;letter-spacing:-1px}
+  .body{font-weight:600;font-size:48px;line-height:1.25;color:#e9f1ee}
+  .gold{color:var(--gold)} .red{color:#ff6b6f}
+  .pill{display:inline-block;padding:18px 40px;border-radius:999px;font-weight:800;font-size:44px}
+  .pill.gold{background:var(--gold);color:var(--ink)}
+  .pill.red{background:var(--red);color:#fff}
+  .pill.ghost{border:4px solid rgba(255,255,255,.5);color:#fff}
+  .card{background:var(--cream);color:var(--ink);border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .emoji{font-family:"Noto Color Emoji";line-height:1}
+  /* phone */
+  .phone{width:640px;height:1180px;left:220px;top:520px;border-radius:80px;background:#0a0f16;padding:26px;box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 0 0 4px #2a3644}
+  .screen{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#f3f5f4;color:var(--ink)}
+  .urlbar{height:96px;background:#e4e8e6;display:flex;align-items:flex-end;padding:0 28px 14px}
+  .urlbar div{flex:1;height:52px;border-radius:26px;background:#fff;font-size:24px;font-weight:600;color:#5b6b75;display:flex;align-items:center;padding-left:26px}
+  .site-h{background:#16507a;color:#fff;padding:28px 34px}
+  .site-h b{display:block;font-size:24px;letter-spacing:3px;opacity:.8}
+  .site-h span{font-size:38px;font-weight:800}
+  .stub{height:26px;border-radius:13px;background:#d9dfdc;margin:22px 34px}
+  .banner{margin:26px 28px;border-radius:30px;background:linear-gradient(135deg,var(--green) 0%,#174d37 100%);color:#fff;padding:34px 30px;display:flex;gap:24px;align-items:center;position:relative}
+  .banner .t{font-size:38px;font-weight:900;line-height:1.05}
+  .banner .s{font-size:26px;font-weight:600;color:var(--gold);margin-top:10px}
+  .tap{position:absolute;width:120px;height:120px;border-radius:50%;border:8px solid var(--gold);opacity:0;pointer-events:none}
+  .finger{position:absolute;font-size:110px;opacity:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+  .fam{border-radius:26px;background:#fff;border:3px solid #e1e6e3;padding:22px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.06)}
+  .fam .n{font-size:28px;font-weight:800}
+  .fam .p{font-size:24px;color:#52626b;margin-top:6px}
+  .fam .ic{font-size:56px}
+  .form{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:40px 40px 0 0;padding:40px 34px;box-shadow:0 -20px 50px rgba(0,0,0,.18)}
+  .field{border:3px solid #cfd8d4;border-radius:20px;height:84px;margin-top:16px;font-size:32px;font-weight:600;display:flex;align-items:center;padding:0 24px;color:#22323d}
+  .lbl{font-size:24px;font-weight:700;color:#5b6b75;margin-top:22px}
+  .chk{display:flex;align-items:center;gap:20px;margin-top:28px;font-size:30px;font-weight:700;border:3px solid #cfd8d4;border-radius:16px;padding:18px 22px}
+  .box{width:52px;height:52px;border-radius:10px;border:4px solid #8a9aa3;display:flex;align-items:center;justify-content:center;font-size:40px;color:#1f9d55;font-weight:900}
+  .btn{margin-top:28px;height:96px;border-radius:24px;background:var(--green);color:#fff;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .steps{left:90px;right:90px;top:250px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .step{padding:12px 20px;border-radius:999px;font-weight:800;font-size:29px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.55);border:3px solid transparent}
+  .row{left:90px;right:90px;height:190px;display:flex;align-items:center;gap:30px;padding:0 40px}
+  .row .u{width:290px;font-family:"Inter Display",Inter;font-weight:900;font-size:58px;color:var(--green)}
+  .row .d{flex:1;font-family:"Inter Display",Inter;font-weight:900;font-size:76px;color:var(--ink)}
+  .row .w{font-weight:700;font-size:38px;color:#6a7a82}
+  .cal{width:440px;left:320px;border-radius:50px;overflow:hidden;background:#fff;color:var(--ink);text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  .cal .top{background:var(--red);color:#fff;font-weight:900;font-size:56px;padding:24px 0;letter-spacing:6px}
+  .cal .num{font-family:"Inter Display",Inter;font-weight:900;font-size:250px;line-height:1.1;padding:10px 0 30px}
+  .info{left:110px;right:110px;height:220px;display:flex;align-items:center;gap:40px;padding:0 50px}
+  .info .emoji{font-size:110px}
+  .info .t{font-family:"Inter Display",Inter;font-weight:900;font-size:68px;color:var(--ink)}
+  .gift{position:absolute;width:300px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:40px}
+  .gift .emoji{font-size:130px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+
+<!-- CENA 1: abertura -->
+<div class="scene" id="s0">
+  <div class="a center kicker" id="s0k" style="top:270px">Neste Natal</div>
+  <div class="a center h1" id="s0t" style="top:350px;padding:0 70px">ajude uma família de<br><span class="gold">Lucas do Rio Verde</span></div>
+  <div class="a" id="s0tree" style="left:240px;top:700px;width:600px;height:760px"></div>
+  <div class="a center h2" id="s0b" style="top:1470px;padding:0 80px">a ter uma ceia<br>mais completa</div>
+</div>
+
+<!-- CENA 2: campanha + o que doar -->
+<div class="scene" id="s1">
+  <div class="a center" id="s1p" style="top:260px"><span class="pill red">JÁ COMEÇOU!</span></div>
+  <div class="a center kicker" id="s1k" style="top:390px">Campanha</div>
+  <div class="a center h1" id="s1t" style="top:460px">Árvore da<br><span class="gold">Esperança 2026</span></div>
+  <div class="a card" id="s1c" style="left:140px;width:800px;top:760px;height:330px;display:flex;align-items:center;gap:40px;padding:0 60px">
+    <div class="emoji" style="font-size:170px">🧺</div>
+    <div><div style="font-weight:900;font-size:40px;letter-spacing:4px;color:var(--red)">PRIORIDADE</div>
+    <div style="font-family:'Inter Display';font-weight:900;font-size:84px;line-height:1">Cesta<br>básica</div></div>
+  </div>
+  <div class="a center body" id="s1also" style="top:1150px">e também, para as crianças:</div>
+  <div class="a gift card" id="s1g1" style="left:140px;top:1240px;width:380px;height:300px"><div class="emoji">🍫</div>Chocolates</div>
+  <div class="a gift card" id="s1g2" style="left:560px;top:1240px;width:380px;height:300px"><div class="emoji">🧸</div>Brinquedos</div>
+</div>
+
+<!-- CENA 3: acessar o site -->
+<div class="scene" id="s2">
+  <div class="a center" id="s2p" style="top:250px"><span class="pill gold">PASSO 1</span></div>
+  <div class="a center h2" id="s2t1" style="top:360px">Acesse o site da<br><span class="gold">Prefeitura</span></div>
+  <div class="a center h2" id="s2t2" style="top:360px">Clique no banner<br><span class="gold">da campanha</span></div>
+  <div class="a phone" id="s2ph"><div class="screen">
+    <div class="urlbar"><div>🔒 site da Prefeitura</div></div>
+    <div class="site-h"><b>PREFEITURA MUNICIPAL</b><span>Lucas do Rio Verde</span></div>
+    <div class="stub" style="width:60%"></div><div class="stub" style="width:80%"></div>
+    <div class="banner" id="s2ban"><div class="emoji" style="font-size:110px">🎄</div><div><div class="t">Árvore da Esperança 2026</div><div class="s">Adote uma família ›</div></div></div>
+    <div class="stub" style="width:70%"></div><div class="stub" style="width:50%"></div><div class="stub" style="width:75%"></div><div class="stub" style="width:40%"></div>
+  </div></div>
+  <div class="tap" id="s2tap"></div>
+  <div class="finger emoji" id="s2f">👆</div>
+</div>
+
+<!-- CENA 4: adotar -->
+<div class="scene" id="s3">
+  <div class="a center" id="s3p" style="top:250px"><span class="pill gold">PASSO 2</span></div>
+  <div class="a steps" id="s3steps" style="top:360px">
+    <div class="step" id="st0">Escolha a família</div><div class="step" id="st1">Adotar</div>
+    <div class="step" id="st2">Nome e telefone</div><div class="step" id="st3">Salvar</div>
+  </div>
+  <div class="a phone" id="s3ph" style="top:560px"><div class="screen" id="s3scr">
+    <div class="urlbar"><div>🔒 Árvore da Esperança</div></div>
+    <div style="padding:30px 28px 0;font-size:34px;font-weight:900">Famílias para adoção</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 28px">
+      <div class="fam" id="fam0"><div class="ic emoji">🏠</div><div class="n">Família 08</div><div class="p">4 pessoas</div></div>
+      <div class="fam" id="fam1"><div class="ic emoji">🏠</div><div class="n">Família 15</div><div class="p">3 pessoas</div></div>
+      <div class="fam" id="fam2"><div class="ic emoji">🏠</div><div class="n">Família 21</div><div class="p">5 pessoas</div></div>
+      <div class="fam" id="fam3"><div class="ic emoji">🏠</div><div class="n">Família 32</div><div class="p">2 pessoas</div></div>
+    </div>
+    <div class="btn" id="adotar" style="margin:10px 28px 0">Adotar</div>
+    <div class="form" id="form">
+      <div style="font-size:36px;font-weight:900">Adotar a Família 08</div>
+      <div class="lbl">Nome</div><div class="field" id="fNome"></div>
+      <div class="lbl">Telefone</div><div class="field" id="fTel"></div>
+      <div class="chk"><div class="box" id="chk"></div>Não sou um robô</div>
+      <div class="btn" id="salvar">Salvar</div>
+    </div>
+    <div id="ok" style="position:absolute;inset:0;background:rgba(31,107,74,.96);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0">
+      <div style="width:200px;height:200px;border-radius:50%;background:#fff;color:var(--green);font-size:150px;font-weight:900;display:flex;align-items:center;justify-content:center">✓</div>
+      <div style="font-size:52px;font-weight:900;margin-top:40px;text-align:center">Família<br>adotada!</div>
+    </div>
+  </div></div>
+  <div class="tap" id="s3tap"></div>
+  <div class="finger emoji" id="s3f">👆</div>
+</div>
+
+<!-- CENA 5: prazo -->
+<div class="scene" id="s4">
+  <div class="a center" id="s4p" style="top:330px"><span class="pill red" style="font-size:56px;padding:22px 54px">⚠ ATENÇÃO</span></div>
+  <div class="a center h2" id="s4t" style="top:500px">Adoções só até</div>
+  <div class="a cal" id="s4c" style="top:680px"><div class="top">DEZEMBRO</div><div class="num">15</div></div>
+  <div class="a center body" id="s4b" style="top:1260px">Não deixe para depois!</div>
+</div>
+
+<!-- CENA 6: datas de entrega -->
+<div class="scene" id="s5">
+  <div class="a center kicker" id="s5k" style="top:260px">Entrega das doações</div>
+  <div class="a center h2" id="s5t" style="top:340px">conforme a unidade<br><span class="gold">da família</span></div>
+  <div class="a card row" id="r0" style="top:600px"><div class="u">CRAS I</div><div class="d">16/12</div><div class="w">quarta</div></div>
+  <div class="a card row" id="r1" style="top:820px"><div class="u">CRAS II</div><div class="d">17/12</div><div class="w">quinta</div></div>
+  <div class="a card row" id="r2" style="top:1040px"><div class="u">CRAS III</div><div class="d">18/12</div><div class="w">sexta</div></div>
+  <div class="a card row" id="r3" style="top:1260px"><div class="u">CREAS</div><div class="d">21/12</div><div class="w">segunda</div></div>
+</div>
+
+<!-- CENA 7: confira no site -->
+<div class="scene" id="s6">
+  <div class="a center h2" id="s6t" style="top:380px">Confira no site</div>
+  <div class="a card info" id="s6a" style="top:650px"><div class="emoji">📍</div><div class="t">Endereço</div></div>
+  <div class="a card info" id="s6b" style="top:910px"><div class="emoji">🕒</div><div class="t">Horário</div></div>
+  <div class="a center body" id="s6c" style="top:1190px">da sua unidade</div>
+</div>
+
+<!-- CENA 8: encerramento -->
+<div class="scene" id="s7">
+  <div class="a" id="s7tree" style="left:290px;top:230px;width:500px;height:630px"></div>
+  <div class="a center h1" id="s7t" style="top:880px">Árvore da<br><span class="gold">Esperança 2026</span></div>
+  <div class="a center body" id="s7s" style="top:1110px">Escolha uma família e participe!</div>
+  <div class="a center h2" id="s7q" style="top:1210px;padding:0 90px;font-size:58px">Um gesto de solidariedade pode fazer <span class="gold">toda a diferença</span> <span class="emoji">❤️</span></div>
+  <div class="a center" id="s7c" style="top:1420px"><span class="pill gold" style="font-size:38px">Site da Prefeitura de Lucas do Rio Verde</span></div>
+  <div class="a center" id="s7d" style="top:1530px"><span class="pill ghost" style="font-size:36px">Adoções até 15/12</span></div>
+</div>
+
+<div id="fade" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+
+<script>
+// ===== tempos (segundos) =====
+const LEAD = 0.4;
+const LINES = [0, 5.720816, 15.830204, 22.177959, 28.133878, 31.921633, 44.434286, 47.986939];
+const VO_END = 56.267755;
+const S = LINES.map(x => x + LEAD);
+const TOTAL = VO_END + LEAD + 3.0;
+// marcas internas (ajustáveis pelo áudio real)
+const M = window.M || {};
+
+// ===== helpers =====
+const cl = x => Math.max(0, Math.min(1, x));
+const p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eb = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+function pop(id, t, a, o = {}) {
+  const d = o.d ?? 0.5, dy = o.dy ?? 50, sc = o.sc ?? 0.92, out = o.out;
+  const k = p(t, a, d);
+  let op = cl(k * 1.6), y = (1 - eo(k)) * dy, s = sc + (1 - sc) * eb(k);
+  if (out !== undefined) { const ko = p(t, out, 0.3); op *= 1 - ko; y -= eo(ko) * 30; }
+  const el = $(id); el.style.opacity = op;
+  el.style.transform = `translateY(${y}px) scale(${s})`;
+  return k;
+}
+function sceneOp(i, t) {
+  const a = S[i], b = i + 1 < S.length ? S[i + 1] : 99;
+  return Math.min(p(t, a - 0.25, 0.3), 1 - p(t, b - 0.2, 0.3));
+}
+function tapAt(tapId, fId, x, y, t, a) {
+  const tap = $(tapId), f = $(fId);
+  const k = p(t, a, 0.5), kf = p(t, a - 0.5, 0.45);
+  tap.style.left = (x - 60) + 'px'; tap.style.top = (y - 60) + 'px';
+  tap.style.opacity = k > 0 && k < 1 ? (1 - k) : 0;
+  tap.style.transform = `scale(${0.4 + k * 1.4})`;
+  return { kf, k };
+}
+
+// ===== árvore em SVG =====
+function treeSVG(id) {
+  let lights = '';
+  const pts = [[300,300],[250,360],[350,350],[200,470],[300,450],[400,480],[160,600],[250,580],[350,590],[440,610],[300,520],[220,680],[380,690]];
+  pts.forEach((q, i) => lights += `<circle class="lt" data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="14" fill="${['#f4c34f','#ff6b6f','#8fe3ff','#fff'][i%4]}"/>`);
+  return `<svg viewBox="0 0 600 760" width="100%" height="100%">
+   <defs><radialGradient id="glow${id}"><stop offset="0" stop-color="#f4c34f" stop-opacity=".9"/><stop offset="1" stop-color="#f4c34f" stop-opacity="0"/></radialGradient></defs>
+   <rect class="trunk" x="265" y="690" width="70" height="60" rx="10" fill="#6b4226"/>
+   <path class="l3" d="M300 380 L540 720 Q300 760 60 720 Z" fill="#1f6b4a"/>
+   <path class="l2" d="M300 250 L480 540 Q300 575 120 540 Z" fill="#26805a"/>
+   <path class="l1" d="M300 130 L420 370 Q300 395 180 370 Z" fill="#2f9a6b"/>
+   <path class="garland" d="M175 460 Q300 520 430 450 M130 620 Q300 690 470 610" stroke="#f4c34f" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"/>
+   ${lights}
+   <circle class="halo" cx="300" cy="115" r="110" fill="url(#glow${id})"/>
+   <path class="star" d="M300 60 L317 100 L360 102 L327 128 L338 170 L300 146 L262 170 L273 128 L240 102 L283 100 Z" fill="#f4c34f"/>
+  </svg>`;
+}
+$('s0tree').innerHTML = treeSVG('a');
+$('s7tree').innerHTML = treeSVG('b');
+function animTree(root, t, a) {
+  const L = ['trunk','l3','l2','l1'];
+  L.forEach((c, i) => {
+    const k = eb(p(t, a + i * 0.18, 0.55));
+    const el = root.querySelector('.' + c);
+    el.style.transformOrigin = '300px 720px'; el.style.transformBox = 'view-box';
+    el.style.transform = `scale(${Math.max(0.001, k)})`; el.style.opacity = cl(k * 2);
+  });
+  const g = root.querySelector('.garland');
+  g.setAttribute('stroke-dashoffset', 900 * (1 - eo(p(t, a + 0.9, 1.0))));
+  root.querySelectorAll('.lt').forEach(el => {
+    const i = +el.dataset.i, on = p(t, a + 1.0 + i * 0.07, 0.2);
+    el.style.opacity = on * (0.55 + 0.45 * Math.sin(t * 4 + i * 1.7));
+  });
+  const ks = p(t, a + 1.0, 0.6);
+  const st = root.querySelector('.star');
+  st.style.transformOrigin = '300px 115px'; st.style.transformBox = 'view-box';
+  st.style.transform = `scale(${eb(ks)}) rotate(${(1 - eo(ks)) * -120}deg)`; st.style.opacity = cl(ks * 2);
+  root.querySelector('.halo').style.opacity = ks * (0.6 + 0.4 * Math.sin(t * 2.5));
+}
+
+// ===== neve e luzes (canvas) =====
+const cv = $('fx'), cx = cv.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const flakes = Array.from({ length: 90 }, () => ({ x: rnd() * 1080, y: rnd() * 2000, s: 0.4 + rnd() * 1.2, v: 40 + rnd() * 90, ph: rnd() * 6.28, a: 0.25 + rnd() * 0.6 }));
+const bokeh = Array.from({ length: 14 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: 40 + rnd() * 110, c: ['244,195,79', '210,58,63', '143,227,255'][Math.floor(rnd() * 3)], ph: rnd() * 6.28 }));
+function drawFx(t) {
+  cx.clearRect(0, 0, 1080, 1920);
+  bokeh.forEach(b => {
+    const y = b.y - t * 8, a = 0.06 + 0.05 * Math.sin(t * 0.8 + b.ph);
+    const g = cx.createRadialGradient(b.x, ((y % 1920) + 1920) % 1920, 0, b.x, ((y % 1920) + 1920) % 1920, b.r);
+    g.addColorStop(0, `rgba(${b.c},${a})`); g.addColorStop(1, `rgba(${b.c},0)`);
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1920);
+  });
+  flakes.forEach(f => {
+    const y = (f.y + t * f.v) % 2000 - 40, x = f.x + Math.sin(t * 0.9 + f.ph) * 30 * f.s;
+    cx.beginPath(); cx.arc(x, y, 3 + f.s * 4, 0, 6.283);
+    cx.fillStyle = `rgba(255,255,255,${f.a})`; cx.fill();
+  });
+}
+
+// ===== render(t) =====
+function typed(el, txt, t, a, d) { const n = Math.round(txt.length * p(t, a, d)); el.textContent = txt.slice(0, n) + (n > 0 && n < txt.length ? '|' : ''); }
+
+window.render = function (t) {
+  drawFx(t);
+  for (let i = 0; i < 8; i++) $('s' + i).style.opacity = sceneOp(i, t);
+
+  // CENA 1
+  { const a = S[0];
+    pop('s0k', t, a); pop('s0t', t, a + 0.25);
+    $('s0tree').style.opacity = 1; animTree($('s0tree'), t, a + 0.5);
+    pop('s0b', t, M.ceia ?? a + 3.7); }
+
+  // CENA 2
+  { const a = S[1];
+    pop('s1p', t, a, { sc: 0.6 }); pop('s1k', t, a + 0.15); pop('s1t', t, a + 0.3);
+    pop('s1c', t, M.cesta ?? a + 3.7, { dy: 120 });
+    pop('s1also', t, M.choco ?? a + 6.3);
+    pop('s1g1', t, (M.choco ?? a + 6.3) + 0.3, { dy: 100, sc: 0.7 });
+    pop('s1g2', t, M.brinq ?? a + 7.4, { dy: 100, sc: 0.7 }); }
+
+  // CENA 3
+  { const a = S[2], tb = M.banner ?? a + 3.9;
+    pop('s2p', t, a, { sc: 0.6 });
+    pop('s2t1', t, a + 0.15, { out: tb - 0.35 }); pop('s2t2', t, tb);
+    pop('s2ph', t, a + 0.2, { dy: 200, sc: 0.96 });
+    const ban = $('s2ban'); const kb = p(t, tb + 0.4, 0.25);
+    ban.style.transform = `scale(${1 - 0.05 * Math.sin(kb * Math.PI)})`;
+    ban.style.boxShadow = `0 0 0 ${kb * 10}px rgba(244,195,79,${0.9 * kb})`;
+    const r = tapAt('s2tap', 's2f', 540, 1060, t, tb + 0.4);
+    const f = $('s2f'); f.style.left = (520 + (1 - eo(r.kf)) * 200) + 'px'; f.style.top = (1060 + (1 - eo(r.kf)) * 300) + 'px';
+    f.style.opacity = r.kf * (1 - p(t, tb + 1.4, 0.3)); }
+
+  // CENA 4
+  { const a = S[3];
+    const tc = M.cartao ?? a + 0.9, ta = M.adotar ?? a + 2.0, tn = M.nome ?? a + 2.7, ts = M.salvar ?? a + 4.6;
+    pop('s3p', t, a, { sc: 0.6 }); pop('s3steps', t, a + 0.1);
+    pop('s3ph', t, a + 0.15, { dy: 200, sc: 0.96 });
+    const marks = [tc, ta, tn, ts];
+    marks.forEach((m, i) => { const k = p(t, m, 0.25), el = $('st' + i);
+      el.style.background = k > 0.5 ? 'var(--gold)' : 'rgba(255,255,255,.12)';
+      el.style.color = k > 0.5 ? 'var(--ink)' : 'rgba(255,255,255,.55)';
+      el.style.transform = `scale(${1 + 0.12 * Math.sin(k * Math.PI)})`; });
+    // selecionar cartão
+    const ks = p(t, tc + 0.3, 0.25);
+    $('fam0').style.borderColor = ks > 0.5 ? 'var(--green2)' : '#e1e6e3';
+    $('fam0').style.background = ks > 0.5 ? '#e5f4ec' : '#fff';
+    const ka = p(t, ta + 0.2, 0.25);
+    $('adotar').style.transform = `scale(${1 - 0.06 * Math.sin(ka * Math.PI)})`;
+    // formulário
+    const kfm = eo(p(t, ta + 0.45, 0.4));
+    $('form').style.transform = `translateY(${(1 - kfm) * 900}px)`;
+    typed($('fNome'), 'Maria da Silva', t, tn, 0.8);
+    typed($('fTel'), '(65) 9 9999-0000', t, tn + 0.8, 0.8);
+    const kc = p(t, ts - 0.7, 0.2); $('chk').textContent = kc > 0.5 ? '✓' : '';
+    $('chk').style.borderColor = kc > 0.5 ? '#1f9d55' : '#8a9aa3';
+    const kv = p(t, ts + 0.15, 0.25); $('salvar').style.transform = `scale(${1 - 0.06 * Math.sin(kv * Math.PI)})`;
+    const ko = p(t, ts + 0.45, 0.3); $('ok').style.opacity = ko;
+    $('ok').firstElementChild.style.transform = `scale(${eb(ko)})`;
+    // dedo
+    let fx = 380, fy = 900, vis = 0;
+    const path = [[tc, 360, 870], [ta, 540, 1270], [ts - 0.7, 330, 1515], [ts, 540, 1630]];
+    for (let i = 0; i < path.length; i++) {
+      const [m, x, y] = path[i], prev = path[i - 1] || [m - 0.6, 700, 1700];
+      const k = eo(p(t, m - 0.45, 0.4));
+      if (t >= m - 0.45) { fx = prev[1] + (x - prev[1]) * k; fy = prev[2] + (y - prev[2]) * k; }
+    }
+    vis = p(t, tc - 0.6, 0.3) * (1 - p(t, ts + 0.5, 0.3));
+    const f = $('s3f'); f.style.left = (fx - 20) + 'px'; f.style.top = (fy) + 'px'; f.style.opacity = vis;
+    const tap = $('s3tap'); let shown = 0;
+    path.forEach(([m, x, y]) => { const k = p(t, m, 0.45); if (k > 0 && k < 1) { tap.style.left = (x - 60) + 'px'; tap.style.top = (y - 60) + 'px'; tap.style.transform = `scale(${0.4 + k * 1.3})`; shown = 1 - k; } });
+    tap.style.opacity = shown; }
+
+  // CENA 5
+  { const a = S[4];
+    const kp = pop('s4p', t, a, { sc: 0.5 });
+    $('s4p').style.transform += ` rotate(${Math.sin(p(t, a, 0.6) * Math.PI * 4) * 4 * (1 - p(t, a, 0.6))}deg)`;
+    pop('s4t', t, a + 0.3);
+    const kc = p(t, M.quinze ?? a + 1.5, 0.6);
+    const c = $('s4c'); c.style.opacity = cl(kc * 2);
+    c.style.transform = `perspective(1400px) rotateX(${(1 - eo(kc)) * 80}deg) scale(${0.85 + 0.15 * eb(kc)})`;
+    pop('s4b', t, a + 2.4); }
+
+  // CENA 6
+  { const a = S[5];
+    pop('s5k', t, a); pop('s5t', t, a + 0.25);
+    const R = M.rows || [a + 2.9, a + 5.2, a + 7.4, a + 9.4];
+    R.forEach((m, i) => { pop('r' + i, t, m - 0.15, { dy: 0, sc: 1 });
+      const k = p(t, m - 0.15, 0.5), el = $('r' + i);
+      el.style.transform = `translateX(${(1 - eo(k)) * (i % 2 ? 300 : -300)}px)`;
+      const hi = p(t, m - 0.1, 0.2) * (1 - p(t, (R[i + 1] ?? m + 2.4) - 0.1, 0.3));
+      el.style.boxShadow = `0 30px 80px rgba(0,0,0,.35), 0 0 0 ${hi * 10}px rgba(244,195,79,${hi})`; }); }
+
+  // CENA 7
+  { const a = S[6];
+    pop('s6t', t, a); pop('s6a', t, M.ender ?? a + 1.0, { dy: 80 }); pop('s6b', t, M.hora ?? a + 1.8, { dy: 80 }); pop('s6c', t, a + 2.4); }
+
+  // CENA 8
+  { const a = S[7];
+    $('s7tree').style.opacity = 1; animTree($('s7tree'), t, a - 0.1);
+    pop('s7t', t, a + 0.2); pop('s7s', t, a + 0.6);
+    pop('s7q', t, M.gesto ?? a + 4.3);
+    pop('s7c', t, (M.gesto ?? a + 4.3) + 1.4, { sc: 0.7 });
+    pop('s7d', t, (M.gesto ?? a + 4.3) + 1.9, { sc: 0.7 }); }
+
+  $('fade').style.opacity = p(t, TOTAL - 0.6, 0.6);
+};
+window.TOTAL = TOTAL;
+if (!window.__render) window.render(parseFloat(location.hash.slice(1)) || 3);
+</script>
+</body>
+</html>
