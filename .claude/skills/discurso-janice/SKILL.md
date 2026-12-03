@@ -55,7 +55,7 @@ Leia o `frases.txt` inteiro. Quando precisar ver os índices de um trecho:
   "legenda_y": 1450
 }
 ```
-- `trechos`: índices de palavra (inclusive), na ordem. Para tirar uma palavra do meio (o segundo "recebendo"), quebre em dois trechos. O script acha as bordas pela energia do áudio, põe folga e junta trechos colados.
+- `trechos`: índices de palavra (inclusive), na ordem. Para tirar uma palavra do meio (o segundo "recebendo"), quebre em dois trechos. O script acha as bordas pela energia do áudio, põe folga e junta trechos colados; `"separar": true` num trecho impede essa junção (use para tirar uma hesitação entre duas palavras seguidas).
 - `zoom` (opcional): força o zoom-base de um trecho. Sem ele, a câmera alterna 1.00 / 1.10 a cada corte sozinha.
 - `camera` (opcional): `{"empurrao": 0.035, "alterna": 1.10, "soco": 0.07, "tremor": 4, "altura": 0.42, "ligada": true}`.
 - `cor`: `false` desliga o filtro de cor. `sons`: `{"cortes": true, "destaques": true}`.

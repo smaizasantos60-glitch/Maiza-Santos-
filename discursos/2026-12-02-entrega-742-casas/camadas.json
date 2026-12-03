@@ -19,72 +19,88 @@
   {
    "arquivo": "broll/IMG_9229.MOV",
    "ini": 12.5,
-   "fim": 15.8,
-   "src": 0.0,
+   "fim": 15.3,
+   "src": 0,
    "cy": 0.5,
    "frase": "as famílias vão desenhar seu futuro"
   },
   {
    "arquivo": "broll/IMG_9255.MOV",
-   "ini": 19.1,
-   "fim": 21.8,
+   "ini": 18.6,
+   "fim": 20.8,
    "src": 1.0,
    "cy": 0.5,
-   "frase": "Nada se faz sozinho"
+   "frase": "quando ingressamos na prefeitura"
   },
   {
    "arquivo": "broll/IMG_9235.MOV",
-   "ini": 22.7,
-   "fim": 26.2,
+   "ini": 26.1,
+   "fim": 29.9,
    "src": 1.0,
    "cy": 0.5,
-   "frase": "parceria dos governos federal, estadual e municipal"
+   "frase": "governador Otaviano Pivetta, nosso prefeito"
+  },
+  {
+   "arquivo": "broll/IMG_9244.MOV",
+   "ini": 37.6,
+   "fim": 40.8,
+   "src": 0.5,
+   "cy": 0.5,
+   "frase": "feitos nas casas das pessoas"
+  },
+  {
+   "arquivo": "broll/IMG_9248.MOV",
+   "ini": 44.0,
+   "fim": 46.3,
+   "src": 0,
+   "cy": 0.5,
+   "frase": "a realidade de cada família"
   },
   {
    "arquivo": "broll/IMG_9234.MOV",
-   "ini": 27.4,
-   "fim": 31.0,
+   "ini": 59.1,
+   "fim": 62.6,
    "src": 2.9,
    "cy": 0.5,
    "frase": "Que essas chaves abram"
   },
   {
    "arquivo": "broll/IMG_9274.MOV",
-   "ini": 37.2,
-   "fim": 40.1,
+   "ini": 69.0,
+   "fim": 71.9,
    "src": 3.5,
-   "cy": 0.5,
+   "cy": 0.72,
    "frase": "acima de tudo, felicidade"
   },
   {
-   "arquivo": "broll/IMG_9259.MOV",
-   "ini": 40.3,
-   "fim": 43.8,
-   "src": 1.0,
-   "cy": 0.5,
-   "frase": "Um bairro novo, ele ganha a vida"
-  },
-  {
    "arquivo": "broll/IMG_9247.MOV",
-   "ini": 43.9,
-   "fim": 46.0,
+   "ini": 71.9,
+   "fim": 75.6,
    "src": 0.5,
    "cy": 0.5,
-   "frase": "quando as pessoas chegam"
-  },
-  {
-   "arquivo": "broll/IMG_9248.MOV",
-   "ini": 46.0,
-   "fim": 48.4,
-   "src": 0.0,
-   "cy": 0.5,
-   "frase": "quando as crianças passam a brincar"
+   "frase": "quantas famílias continuam aguardando"
   },
   {
    "arquivo": "broll/IMG_9256.MOV",
-   "ini": 53.8,
-   "fim": 56.6,
+   "ini": 84.3,
+   "fim": 88.0,
    "src": 1.0,
+   "cy": 0.5,
+   "frase": "renovar o compromisso"
+  },
+  {
+   "arquivo": "broll/IMG_9259.MOV",
+   "ini": 93.3,
+   "fim": 95.9,
+   "src": 1.0,
+   "cy": 0.45,
+   "frase": "a realização deste sonho"
+  },
+  {
+   "arquivo": "broll/IMG_9229.MOV",
+   "ini": 95.9,
+   "fim": 98.8,
+   "src": 3.5,
    "cy": 0.5,
    "frase": "Parabéns a todos os envolvidos"
   }

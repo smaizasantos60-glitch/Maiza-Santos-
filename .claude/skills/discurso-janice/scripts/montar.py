@@ -59,11 +59,12 @@ trechos = []
 for tr in C['trechos']:
     de, ate = tr['de'], tr['ate']
     ini, fim = bordas(de, ate)
-    trechos.append({'de': de, 'ate': ate, 'ini': ini, 'fim': fim, 'zoom': tr.get('zoom')})
+    trechos.append({'de': de, 'ate': ate, 'ini': ini, 'fim': fim, 'zoom': tr.get('zoom'), 'separar': tr.get('separar', False)})
 # junta trechos colados na origem (mesmo zoom), para não criar corte à toa
 junt = []
 for tr in trechos:
-    if junt and tr['de'] == junt[-1]['ate'] + 1 and tr['zoom'] == junt[-1]['zoom']:
+    # "separar": true mantém o corte (para tirar uma pausa ou hesitação entre duas palavras seguidas)
+    if junt and tr['de'] == junt[-1]['ate'] + 1 and tr['zoom'] == junt[-1]['zoom'] and not tr['separar']:
         junt[-1].update(ate=tr['ate'], fim=tr['fim'])
     else:
         junt.append(dict(tr))
