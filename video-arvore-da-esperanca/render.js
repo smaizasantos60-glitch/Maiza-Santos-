@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const FPS = 30;
-const page_url = 'file://' + path.join(__dirname, 'cenas.html');
+const page_url = 'file://' + path.join(__dirname, process.env.PAGE || 'cenas.html');
 const marks = fs.existsSync(path.join(__dirname, 'marcas.json'))
   ? fs.readFileSync(path.join(__dirname, 'marcas.json'), 'utf8') : '{}';
 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Passo a passo</title>
+<style>
+  :root{--night:#0b1f33;--gold:#f4c34f;--red:#d23a3f;--cream:#fff7e8;--ink:#14283a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:Inter,sans-serif;color:var(--cream)}
+  #bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 8%,#1d4f63 0%,var(--night) 60%,#071423 100%)}
+  #fx{position:absolute;inset:0}
+  .head{position:absolute;left:60px;right:60px;top:70px;height:240px;text-align:center}
+  .chip{display:inline-block;padding:12px 30px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:900;font-size:36px;letter-spacing:2px}
+  .title{position:absolute;left:0;right:0;top:86px;font-family:"Inter Display",Inter,sans-serif;font-weight:900;font-size:58px;line-height:1.08;letter-spacing:-.5px}
+  .title b{color:var(--gold)}
+  .dots{position:absolute;left:0;right:0;top:-46px;display:flex;justify-content:center;gap:12px}
+  .dot{width:40px;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
+  .phone{position:absolute;left:166px;top:330px;width:748px;height:1491px;border-radius:72px;background:#0a0f16;padding:14px;box-shadow:0 40px 120px rgba(0,0,0,.6),inset 0 0 0 3px #2a3644}
+  .screen{position:relative;width:720px;height:1463px;border-radius:58px;overflow:hidden;background:#fff}
+  .screen img{position:absolute;left:0;top:0;width:720px;height:1463px;transform-origin:360px 976px}
+  .tap{position:absolute;width:130px;height:130px;border-radius:50%;border:9px solid var(--gold);opacity:0;background:rgba(244,195,79,.18)}
+  .finger{position:absolute;font-family:"Noto Color Emoji";font-size:120px;line-height:1;opacity:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+  .hl{position:absolute;border:8px solid var(--gold);border-radius:20px;opacity:0;box-shadow:0 0 0 2000px rgba(0,0,0,0)}
+  #fade{position:absolute;inset:0;background:#000;opacity:0}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div class="head" id="head">
+  <div class="dots" id="dots"></div>
+  <div class="chip" id="chip">PASSO 1</div>
+  <div class="title" id="title"></div>
+</div>
+<div class="phone" id="phone"><div class="screen" id="screen"><img id="rec"><div class="hl" id="hl"></div></div></div>
+<div class="tap" id="tap"></div>
+<div class="finger" id="finger">👆</div>
+<div id="fade"></div>
+<script>
+const cl = x => Math.max(0, Math.min(1, x));
+const p = (t, a, d) => cl((t - a) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+
+// passos: [início, título]
+const STEPS = [
+  [0.0,  'Pesquise <b>Prefeitura de<br>Lucas do Rio Verde</b>'],
+  [4.9,  'Toque no banner da<br><b>Árvore da Esperança</b>'],
+  [7.4,  'Veja como funciona<br><b>a campanha</b>'],
+  [10.4, 'Escolha a <b>unidade</b><br>e a <b>família</b>'],
+  [15.2, 'Toque em <b>“Adotar”</b>'],
+  [20.2, 'Preencha <b>nome e telefone</b><br>e marque <b>“Não sou um robô”</b>'],
+  [24.4, 'Toque em <b>“Salvar”</b>'],
+  [27.3, 'Pronto! Confira o <b>endereço</b><br>e o <b>horário da entrega</b>'],
+];
+// trechos da gravação: [saída início, saída fim, origem início, origem fim] ou [ini, fim, 'imagem']
+const SEG = [
+  [0, 4.9, 0.3, 10.0], [4.9, 6.5, 13.9, 15.3], [6.5, 7.4, 15.3, 16.2], [7.4, 10.4, 16.2, 21.0],
+  [10.4, 16.2, 21.0, 30.3], [16.2, 20.2, 30.3, 36.8], [20.2, 22.3, 36.8, 38.9],
+  [22.3, 25.6, 'passo/form.jpg'], [25.6, 27.3, 63.3, 65.0], [27.3, 29.8, 65.0, 68.7], [29.8, 99, 'passo/entrega.jpg'],
+];
+// toques: [tempo, x, y] (coordenadas da página)
+const TAPS = [[4.8, 472, 652], [6.45, 537, 1066], [11.8, 540, 935], [16.1, 540, 1105], [25.2, 348, 1000]];
+const TOTAL = 34.0;
+const ZOOM = 30.3; // zoom no endereço
+
+STEPS.forEach(() => { const d = document.createElement('div'); d.className = 'dot'; $('dots').appendChild(d); });
+
+// neve
+const cv = $('fx'), cx = cv.getContext('2d');
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const flakes = Array.from({ length: 60 }, () => ({ x: rnd() * 1080, y: rnd() * 2000, s: .4 + rnd() * 1.1, v: 35 + rnd() * 70, ph: rnd() * 6.28, a: .2 + rnd() * .5 }));
+function drawFx(t) {
+  cx.clearRect(0, 0, 1080, 1920);
+  flakes.forEach(f => { const y = (f.y + t * f.v) % 2000 - 40, x = f.x + Math.sin(t * .9 + f.ph) * 28 * f.s;
+    cx.beginPath(); cx.arc(x, y, 3 + f.s * 4, 0, 6.283); cx.fillStyle = `rgba(255,255,255,${f.a})`; cx.fill(); });
+}
+
+let curStep = -1;
+window.render = function (t) {
+  drawFx(t);
+  const pend = [];
+  // abertura do celular
+  const ko = p(t, 0, .6);
+  $('phone').style.transform = `translateY(${(1 - eo(ko)) * 160}px) scale(${.94 + .06 * eo(ko)})`;
+  $('phone').style.opacity = cl(ko * 2);
+
+  // passo atual
+  let si = 0; STEPS.forEach((s, i) => { if (t >= s[0] - 0.25) si = i; });
+  if (si !== curStep) { $('title').innerHTML = STEPS[si][1]; $('chip').textContent = `PASSO ${si + 1}`; curStep = si; }
+  const ks = p(t, STEPS[si][0] - 0.25, .45);
+  $('title').style.opacity = cl(ks * 1.5); $('title').style.transform = `translateY(${(1 - eo(ks)) * 30}px)`;
+  $('chip').style.transform = `scale(${.7 + .3 * eb(ks)})`;
+  [...$('dots').children].forEach((d, i) => d.style.background = i <= si ? 'var(--gold)' : 'rgba(255,255,255,.2)');
+
+  // quadro da gravação
+  const s = SEG.find(g => t < g[1]) || SEG[SEG.length - 1];
+  let src;
+  if (typeof s[2] === 'string') src = s[2];
+  else { const st = s[2] + (s[3] - s[2]) * cl((t - s[0]) / (s[1] - s[0]));
+    src = 'passo/seq/' + String(Math.max(0, Math.min(2084, Math.round(st * 30)))).padStart(5, '0') + '.jpg'; }
+  const img = $('rec');
+  if (img.getAttribute('src') !== src) { img.setAttribute('src', src); pend.push(img.decode().catch(() => {})); }
+
+  // zoom suave no endereço
+  const kz = eio(p(t, ZOOM, 1.2));
+  img.style.transform = `scale(${1 + .2 * kz})`;
+  const hl = $('hl'), kh = p(t, ZOOM + 1.1, .4);
+  hl.style.left = '8px'; hl.style.top = '908px'; hl.style.width = '704px'; hl.style.height = '138px';
+  hl.style.opacity = kh; hl.style.transform = `scale(${1.06 - .06 * eo(kh)})`;
+  hl.style.boxShadow = `0 0 0 2000px rgba(0,0,0,${.35 * kh})`;
+
+  // dedo e toque
+  const f = $('finger'), tap = $('tap');
+  let fo = 0, fx = 0, fy = 0, ring = 0;
+  TAPS.forEach(([m, x, y]) => {
+    const kin = p(t, m - .7, .5), kout = p(t, m + .35, .3);
+    if (t > m - .7 && t < m + .65) { fo = cl(kin * 2) * (1 - kout); fx = x + (1 - eo(kin)) * 160; fy = y + (1 - eo(kin)) * 240;
+      const press = Math.sin(p(t, m - .12, .24) * Math.PI); fy += press * 8; }
+    const kr = p(t, m, .5);
+    if (kr > 0 && kr < 1) { ring = 1 - kr; tap.style.left = (x - 65) + 'px'; tap.style.top = (y - 65) + 'px'; tap.style.transform = `scale(${.4 + kr * 1.2})`; }
+  });
+  f.style.opacity = fo; f.style.left = (fx - 42) + 'px'; f.style.top = (fy - 14) + 'px';
+  tap.style.opacity = ring;
+
+  $('fade').style.opacity = p(t, TOTAL - .5, .5);
+  return Promise.all(pend);
+};
+window.TOTAL = TOTAL;
+if (!window.__render) window.render(parseFloat(location.hash.slice(1)) || 2);
+</script>
+</body>
+</html>
